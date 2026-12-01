@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Reelhouse Privacy Policy</title>
+  <style>
+    :root {
+      color-scheme: light;
+    }
+    body {
+      margin: 0;
+      padding: 2rem 1.25rem 3.5rem;
+      background-color: #ffffff;
+      color: #1a1d24;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      font-size: 16px;
+      line-height: 1.65;
+    }
+    main {
+      max-width: 44rem;
+      margin: 0 auto;
+    }
+    h1 {
+      margin: 0 0 0.35rem;
+      font-size: 1.9rem;
+      line-height: 1.2;
+      color: #111318;
+    }
+    .meta {
+      margin: 0 0 2rem;
+      color: #525866;
+      font-size: 0.95rem;
+    }
+    h2 {
+      margin: 2rem 0 0.6rem;
+      font-size: 1.2rem;
+      line-height: 1.3;
+      color: #111318;
+    }
+    p {
+      margin: 0 0 1rem;
+    }
+    ul {
+      margin: 0 0 1rem;
+      padding-left: 1.4rem;
+    }
+    li {
+      margin-bottom: 0.45rem;
+    }
+    a {
+      color: #0b57d0;
+    }
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.92em;
+      background-color: #f3f4f6;
+      padding: 0.1rem 0.3rem;
+      border-radius: 3px;
+    }
+    footer {
+      margin-top: 2.5rem;
+      padding-top: 1.25rem;
+      border-top: 1px solid #e5e7eb;
+      color: #525866;
+      font-size: 0.92rem;
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Reelhouse Privacy Policy</h1>
+    <p class="meta">Effective date: 1 December 2026</p>
+
+    <p>
+      Reelhouse is an Android TV app developed by Declan Watts. It connects to your own Plex Media
+      Server so you can browse and watch your media library on your TV.
+    </p>
+    <p>
+      This policy explains what data the app handles, where it goes, and how you can remove it.
+    </p>
+
+    <h2>What data the app handles</h2>
+    <p>
+      To connect to your media library, Reelhouse signs you in using a Plex link code that you enter
+      at <code>plex.tv/link</code> on another device. Reelhouse never asks for or sees your Plex
+      password.
+    </p>
+    <p>
+      Once you sign in, Reelhouse saves the following items in the app's private storage on your TV:
+    </p>
+    <ul>
+      <li>Your Plex account authentication token.</li>
+      <li>Details of your chosen Plex Media Server (server ID, name, connection address and server access token).</li>
+      <li>A randomly generated client identifier created on your TV so Plex can identify the app session.</li>
+      <li>Your local app preferences, including navigation sounds, trailer previews and chosen playback quality.</li>
+    </ul>
+    <p>
+      Android cloud backup is turned off for this app, so these items stay on your TV device.
+    </p>
+
+    <h2>Where your data goes</h2>
+    <p>
+      Reelhouse talks directly to Plex and to your own Plex Media Server. It does not route traffic
+      through any server owned by the developer.
+    </p>
+    <ul>
+      <li>
+        Your Plex account token and client identifier are sent only to Plex services
+        (<code>plex.tv</code>, <code>discover.provider.plex.tv</code> and
+        <code>metadata.provider.plex.tv</code>) to sign you in, list your servers, load metadata and
+        trailer previews, search titles and sync your watchlist.
+      </li>
+      <li>
+        Your server access token, playback progress, watch status, and audio or subtitle track choices
+        are sent only to your own Plex Media Server.
+      </li>
+      <li>
+        Public artwork such as posters and backdrops may be loaded from Plex image hosts or
+        <code>image.tmdb.org</code> without your Plex token.
+      </li>
+    </ul>
+    <p>
+      Requests sent to Plex services are governed by Plex's own privacy policy.
+    </p>
+
+    <h2>What is not collected</h2>
+    <p>
+      The developer does not collect, receive, store or sell any personal data. Reelhouse contains:
+    </p>
+    <ul>
+      <li>No analytics or usage tracking.</li>
+      <li>No advertising or ad tracking.</li>
+      <li>No crash reporting services.</li>
+      <li>No developer-operated backend server.</li>
+    </ul>
+
+    <h2>Children</h2>
+    <p>
+      Reelhouse is not directed at children under 13, or under the minimum age required in your
+      country. The developer does not knowingly collect personal information from anyone, including
+      children.
+    </p>
+
+    <h2>Deleting your data</h2>
+    <p>
+      You can remove your data at any time:
+    </p>
+    <ul>
+      <li>
+        Sign out in Reelhouse to delete your Plex account token and saved server details from the TV
+        straight away.
+      </li>
+      <li>
+        Uninstall Reelhouse, or clear its storage in Android TV settings, to remove all data stored
+        by the app, including local preferences and the device client identifier.
+      </li>
+      <li>
+        Revoke Reelhouse's access at any time under Authorised Devices in your Plex account settings
+        on <code>plex.tv</code>.
+      </li>
+    </ul>
+
+    <h2>Changes to this policy</h2>
+    <p>
+      If this policy changes, the updated version will be posted on this page with a new effective
+      date.
+    </p>
+
+    <h2>Contact</h2>
+    <p>
+      If you have questions about this privacy policy, contact Declan Watts at
+      <a href="mailto:declan@wattz.dev">declan@wattz.dev</a>.
+    </p>
+
+    <footer>
+      <p>Reelhouse is not affiliated with or endorsed by Plex, Inc.</p>
+    </footer>
+  </main>
+</body>
+</html>

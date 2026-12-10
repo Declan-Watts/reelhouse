@@ -1,0 +1,11 @@
+{
+  "pageInfo": { "pages": 1, "pageSize": 100, "results": 1, "page": 1 },
+  "results": [
+    {
+      "id": 501, "status": 1, "type": "movie", "is4k": false,
+      "createdAt": "2026-12-08T08:00:00.000Z", "updatedAt": "2026-12-08T08:00:00.000Z",
+      "media": { "id": 61, "mediaType": "movie", "tmdbId": 1022789, "tvdbId": null, "imdbId": null, "status": 2 },
+      "requestedBy": { "id": 3, "email": "kid@example.com", "plexUsername": "kid_user", "username": null, "displayName": "kid_user" }
+    }
+  ]
+}

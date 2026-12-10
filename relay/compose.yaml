@@ -1,0 +1,71 @@
+# Reelhouse downloads relay. Read-only view of Radarr, Sonarr and Overseerr for the Reelhouse apps.
+# Host networking: it reaches the *arr apps on 127.0.0.1 and serves the LAN on :8790.
+# Keys come from /etc/reelhouse-relay/relay.env (root, 0600), written by install.sh.
+services:
+  reelhouse-relay:
+    build: .
+    image: reelhouse-relay:local
+    container_name: reelhouse-relay
+    network_mode: host
+    env_file: /etc/reelhouse-relay/relay.env
+    restart: unless-stopped
+    read_only: true
+    tmpfs: [/tmp]
+    # TV crash reports (POST /v1/crash): crashes.jsonl, rotated at 2 MB to crashes.1.jsonl.
+    volumes: [reelhouse-crashes:/data]
+    environment:
+      BUN_RUNTIME_TRANSPILER_CACHE_PATH: "0"
+      CRASH_DIR: /data
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    mem_limit: 128m
+    logging:
+      driver: json-file
+      options: { max-size: "5m", max-file: "2" }
+
+  # Optional Cloudflare tunnel so signed-in Reelhouse users can see downloads away from home
+  # (your relay hostname -> localhost:8790, set up in Cloudflare). Outbound only; no router ports.
+  # TUNNEL_TOKEN comes from /etc/reelhouse-relay/tunnel.env (root, 0600).
+  reelhouse-tunnel:
+    image: cloudflare/cloudflared:2026.12.0
+    container_name: reelhouse-tunnel
+    command: tunnel --no-autoupdate run
+    network_mode: host
+    env_file: /etc/reelhouse-relay/tunnel.env
+    restart: unless-stopped
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    mem_limit: 128m
+    depends_on: [reelhouse-relay]
+    logging:
+      driver: json-file
+      options: { max-size: "5m", max-file: "2" }
+
+  # Optional public web app (same tunnel, your web hostname -> localhost:8791). Talks to the
+  # relay on loopback. Build context ../reelhouse-web is the folder docs/self-hosting.md describes.
+  # TMDB_READ_TOKEN comes from /etc/reelhouse-relay/web.env (root, 0600).
+  reelhouse-web:
+    build: ../reelhouse-web
+    image: reelhouse-web:local
+    container_name: reelhouse-web
+    network_mode: host
+    env_file: /etc/reelhouse-relay/web.env
+    environment:
+      HOST: 127.0.0.1
+      PORT: "8791"
+      RELAY_URL: http://127.0.0.1:8790
+      BUN_RUNTIME_TRANSPILER_CACHE_PATH: "0"
+    restart: unless-stopped
+    read_only: true
+    tmpfs: [/tmp]
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    mem_limit: 192m
+    depends_on: [reelhouse-relay]
+    logging:
+      driver: json-file
+      options: { max-size: "5m", max-file: "2" }
+
+volumes:
+  reelhouse-crashes:

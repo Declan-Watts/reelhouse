@@ -1,0 +1,279 @@
+/* Watchlist screen: W12 shelves by readiness and the empty state (round 2) */
+.watchlist-scroll {
+  padding-bottom: calc(36 * var(--u));
+}
+
+.watchlist-loading {
+  padding: calc(16 * var(--u)) var(--safe-h) 0;
+}
+
+.watchlist-body {
+  display: flex;
+  flex-direction: column;
+  gap: calc(14 * var(--u));
+  padding: calc(12 * var(--u)) 0 calc(36 * var(--u));
+}
+
+.watchlist-toolbar {
+  display: flex;
+  align-items: center;
+  gap: calc(12 * var(--u));
+  padding: 0 var(--safe-h);
+}
+
+.watchlist-toolbar h1 {
+  margin: 0;
+}
+
+.watchlist-toolbar .kit-chip {
+  margin-left: auto;
+}
+
+.wl-count,
+.wl-note {
+  color: var(--muted-aa);
+  font-size: var(--fs-body);
+}
+
+.wl-count {
+  font-size: calc(17 * var(--u));
+}
+
+.wl-shelf-head {
+  display: flex;
+  align-items: center;
+  gap: calc(12 * var(--u));
+  padding: 0 var(--safe-h);
+}
+
+.wl-shelf-head h2 {
+  margin: 0;
+}
+
+.wl-note-icon {
+  display: inline-flex;
+  align-items: center;
+  gap: calc(6 * var(--u));
+}
+
+.wl-note-icon svg {
+  width: calc(18 * var(--u));
+  height: calc(18 * var(--u));
+}
+
+.wl-row {
+  gap: var(--gap-poster);
+  align-items: flex-start;
+  padding-top: calc(10 * var(--u));
+  padding-bottom: calc(10 * var(--u));
+}
+
+.wl-row.is-wide {
+  gap: var(--gap-land);
+}
+
+/* Ready to watch: wide art card. A wide card scales 1.02 (MOTION-SPEC section 2). */
+.wl-ready {
+  --scale-card: var(--mo-scale-row);
+  flex: none;
+  width: calc(236 * var(--u));
+  height: calc(133 * var(--u));
+  border: 0;
+  padding: 0;
+  color: var(--text);
+  font: inherit;
+  cursor: pointer;
+}
+
+.wl-ready-art,
+.wl-ready-shade {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.wl-ready-art {
+  object-fit: cover;
+}
+
+.wl-ready-shade {
+  top: auto;
+  height: 75%;
+  background: linear-gradient(0deg, rgba(5, 6, 9, 0.92), rgba(5, 6, 9, 0));
+}
+
+.wl-ready-copy {
+  position: absolute;
+  left: calc(12 * var(--u));
+  right: calc(12 * var(--u));
+  bottom: calc(10 * var(--u));
+  display: flex;
+  flex-direction: column;
+}
+
+.wl-ready-title {
+  font-size: var(--fs-h3);
+  line-height: calc(24 * var(--u));
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.wl-ready-why {
+  font-size: calc(15 * var(--u));
+  font-weight: 600;
+  color: var(--st-ready);
+}
+
+/* Play shows inside the focused card only; it is not a focus stop (OK on the card plays). */
+.wl-ready-play {
+  position: absolute;
+  right: calc(10 * var(--u));
+  bottom: calc(10 * var(--u));
+  display: none;
+  align-items: center;
+  gap: calc(6 * var(--u));
+  height: calc(32 * var(--u));
+  padding: 0 calc(14 * var(--u));
+  border-radius: var(--r-pill);
+  background: var(--accent);
+  color: var(--accent-ink);
+  font-size: calc(15 * var(--u));
+  font-weight: 600;
+}
+
+.wl-ready-play svg {
+  width: calc(16 * var(--u));
+  height: calc(16 * var(--u));
+}
+
+.wl-ready:focus-visible .wl-ready-play,
+html[data-input='keyboard'] .wl-ready:focus .wl-ready-play {
+  display: inline-flex;
+}
+
+.wl-ready:focus-visible .wl-ready-copy,
+html[data-input='keyboard'] .wl-ready:focus .wl-ready-copy {
+  right: calc(92 * var(--u));
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .wl-ready:hover .wl-ready-play {
+    display: inline-flex;
+  }
+
+  .wl-ready:hover .wl-ready-copy {
+    right: calc(92 * var(--u));
+  }
+}
+
+/* On its way: the poster, then its state in words. */
+.wl-way-card {
+  flex: none;
+  width: calc(113 * var(--u));
+  display: flex;
+  flex-direction: column;
+}
+
+.wl-bar {
+  margin-top: calc(6 * var(--u));
+}
+
+.wl-st,
+.wl-st-detail {
+  font-size: calc(15 * var(--u));
+  line-height: calc(19 * var(--u));
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.wl-st {
+  margin-top: calc(7 * var(--u));
+  font-weight: 500;
+  color: var(--accent);
+}
+
+.wl-st.is-wait { color: var(--st-wait); }
+.wl-st.is-ready { color: var(--st-ready); }
+.wl-st.is-fail { color: var(--st-fail); }
+
+.wl-st-detail {
+  min-height: calc(19 * var(--u));
+  color: var(--muted-aa);
+}
+
+.watchlist-message-block {
+  padding: calc(64 * var(--u)) var(--safe-h);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: calc(16 * var(--u));
+}
+
+/* Empty state: the product sentence, Browse, then Trending (7 posters). */
+.watchlist-empty-block {
+  padding: calc(12 * var(--u)) 0 calc(36 * var(--u));
+  display: flex;
+  flex-direction: column;
+  gap: calc(16 * var(--u));
+}
+
+.watchlist-empty-header {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: calc(10 * var(--u));
+  max-width: calc(620 * var(--u));
+  padding: 0 var(--safe-h);
+}
+
+.wl-empty-title {
+  margin: 0;
+  font-size: calc(36 * var(--u));
+  line-height: calc(42 * var(--u));
+  font-weight: 600;
+}
+
+.wl-empty-line {
+  margin: 0;
+  font-size: calc(19 * var(--u));
+  line-height: calc(26 * var(--u));
+  color: var(--text-soft);
+}
+
+.watchlist-empty-cta {
+  margin-top: 0;
+}
+
+.watchlist-muted-copy {
+  margin: 0;
+  color: var(--muted-aa);
+}
+
+.watchlist-suggestions {
+  display: flex;
+  flex-direction: column;
+  gap: calc(4 * var(--u));
+}
+
+.watchlist-suggestions-error-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: calc(12 * var(--u));
+  padding: calc(10 * var(--u)) var(--safe-h);
+}
+
+.wl-suggestions {
+  display: flex;
+  gap: var(--gap-poster);
+  padding: calc(6 * var(--u)) var(--safe-h);
+  overflow-x: auto;
+}
+
+.wl-suggestions::-webkit-scrollbar {
+  display: none;
+}

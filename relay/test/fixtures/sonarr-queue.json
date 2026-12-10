@@ -1,0 +1,36 @@
+{
+  "page": 1,
+  "pageSize": 200,
+  "totalRecords": 4,
+  "records": [
+    {
+      "id": 201, "seriesId": 20, "episodeId": 2001, "seasonNumber": 2, "downloadId": "SABnzbd_nzo_sev2",
+      "series": { "id": 20, "title": "Severance", "year": 2022, "tvdbId": 371980, "tmdbId": 95396, "imdbId": "tt11280740", "path": "/tv/Severance" },
+      "episode": { "id": 2001, "seasonNumber": 2, "episodeNumber": 1, "title": "Hello, Ms. Cobel" },
+      "title": "Severance.S02.2160p.WEB-DL", "size": 30000000000, "sizeleft": 15000000000, "timeleft": "1.02:00:00",
+      "status": "downloading", "trackedDownloadStatus": "ok", "trackedDownloadState": "downloading",
+      "downloadClient": "SABnzbd", "indexer": "NZBgeek (Prowlarr)", "outputPath": "/downloads/incomplete/Severance.S02"
+    },
+    {
+      "id": 202, "seriesId": 20, "episodeId": 2002, "seasonNumber": 2, "downloadId": "SABnzbd_nzo_sev2",
+      "series": { "id": 20, "title": "Severance", "year": 2022, "tvdbId": 371980, "tmdbId": 95396, "imdbId": "tt11280740" },
+      "episode": { "id": 2002, "seasonNumber": 2, "episodeNumber": 2, "title": "Goodbye, Mrs. Selvig" },
+      "size": 30000000000, "sizeleft": 15000000000, "timeleft": "1.02:00:00",
+      "status": "downloading", "trackedDownloadStatus": "ok", "trackedDownloadState": "downloading"
+    },
+    {
+      "id": 203, "seriesId": 20, "episodeId": 2003, "seasonNumber": 2, "downloadId": "SABnzbd_nzo_sev2",
+      "series": { "id": 20, "title": "Severance", "year": 2022, "tvdbId": 371980, "tmdbId": 95396, "imdbId": "tt11280740" },
+      "episode": { "id": 2003, "seasonNumber": 2, "episodeNumber": 3, "title": "Who Is Alive?" },
+      "size": 30000000000, "sizeleft": 15000000000, "timeleft": "1.02:00:00",
+      "status": "downloading", "trackedDownloadStatus": "ok", "trackedDownloadState": "downloading"
+    },
+    {
+      "id": 204, "seriesId": 21, "episodeId": 2101, "seasonNumber": 3, "downloadId": "SABnzbd_nzo_bear",
+      "series": { "id": 21, "title": "The Bear", "year": 2022, "tvdbId": 403245, "tmdbId": 136315, "imdbId": "tt14452776" },
+      "episode": { "id": 2101, "seasonNumber": 3, "episodeNumber": 1, "title": "Tomorrow" },
+      "size": 2000000000, "sizeleft": 1500000000, "timeleft": "00:40:00",
+      "status": "paused", "trackedDownloadStatus": "ok", "trackedDownloadState": "downloading"
+    }
+  ]
+}

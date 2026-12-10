@@ -1,0 +1,6 @@
+{
+  "movie:1022789": { "id": 1022789, "title": "Inside Out 2", "releaseDate": "2024-06-11", "posterPath": "/x.jpg" },
+  "movie:693134": { "id": 693134, "title": "Dune: Part Two", "releaseDate": "2024-02-27" },
+  "movie:666277": { "id": 666277, "title": "Past Lives", "releaseDate": "2023-06-02" },
+  "tv:95396": { "id": 95396, "name": "Severance", "firstAirDate": "2022-02-17" }
+}

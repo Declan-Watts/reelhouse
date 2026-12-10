@@ -1,0 +1,27 @@
+{
+  "pageInfo": { "pages": 1, "pageSize": 100, "results": 4, "page": 1 },
+  "results": [
+    {
+      "id": 502, "status": 2, "type": "movie", "createdAt": "2026-12-07T20:00:00.000Z", "updatedAt": "2026-12-07T20:01:00.000Z",
+      "media": { "id": 62, "mediaType": "movie", "tmdbId": 693134, "status": 3 },
+      "requestedBy": { "id": 1, "email": "owner@example.com", "plexUsername": "owner_user", "displayName": "owner_user" }
+    },
+    {
+      "id": 503, "status": 2, "type": "movie", "createdAt": "2026-11-01T20:00:00.000Z", "updatedAt": "2026-11-02T20:00:00.000Z",
+      "media": { "id": 63, "mediaType": "movie", "tmdbId": 27205, "status": 5 },
+      "requestedBy": { "id": 1, "plexUsername": "owner_user", "displayName": "owner_user" }
+    },
+    {
+      "id": 504, "status": 2, "type": "tv", "createdAt": "2026-12-06T20:00:00.000Z", "updatedAt": "2026-12-06T20:05:00.000Z",
+      "media": { "id": 64, "mediaType": "tv", "tmdbId": 95396, "tvdbId": 371980, "status": 4,
+        "seasons": [{ "seasonNumber": 1, "status": 5 }, { "seasonNumber": 2, "status": 3 }, { "seasonNumber": 3, "status": 3 }] },
+      "seasons": [{ "id": 1, "seasonNumber": 2, "status": 2 }, { "id": 2, "seasonNumber": 3, "status": 2 }],
+      "requestedBy": { "id": 2, "plexUsername": "friend_user", "displayName": "friend_user" }
+    },
+    {
+      "id": 505, "status": 2, "type": "movie", "createdAt": "2026-12-08T06:00:00.000Z", "updatedAt": "2026-12-08T06:00:00.000Z",
+      "media": { "id": 65, "mediaType": "movie", "tmdbId": 666277, "status": 3 },
+      "requestedBy": { "id": 2, "plexUsername": "friend_user", "displayName": "friend_user" }
+    }
+  ]
+}

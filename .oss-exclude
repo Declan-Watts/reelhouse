@@ -1,0 +1,13 @@
+# Paths left out of the open source export (scripts/export-oss.sh). One git path or folder
+# (ending in /) per line. Text after # is the reason.
+private/                                # owner machine scripts, deploy target and scan patterns
+docs/design-research.md                 # internal design research (Mobbin capture links)
+docs/design-spec.md                     # internal design spec written for the build rounds
+docs/round1-contracts.md                # internal build round contracts
+docs/research/                          # live probes against the owner's test server and origin
+docs/specs/                             # internal specs with owner feedback
+docs/performance.md                     # emulator measurements on the owner machine
+release/privacy-policy.html             # official build privacy page with a personal email (the Pages site has its own copy)
+release/reviewer-instructions.txt       # Play review steps for the owner's test account
+release/store-listing.md                # Play Console listing copy
+release/screenshots/   # old UI, shows the owner's server name and studio artwork

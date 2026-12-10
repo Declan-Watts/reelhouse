@@ -1,0 +1,82 @@
+# Reelhouse baseline profile (hand-written, narrowed for startup DEX layout & L1I efficiency).
+#
+# Startup (`S`) rules are restricted strictly to cold-start paths so R8 dexLayoutOptimization
+# packs cold-start classes contiguously at the front of classes.dex without bloating .odex/.art
+# RAM or thrashing the 32 KB L1I cache on Cortex-A53/A35 TVs. Post-startup hot paths use `HP`.
+#
+# Format: https://developer.android.com/topic/performance/baselineprofiles/manually-create-measure
+# H = hot, S = startup, P = post-startup. `*` matches one segment, `**` matches across segments.
+
+# ---- Startup (cold start -> Home first frame) ----
+Ldev/wattz/plexui/PlexUiApp*;
+HSPLdev/wattz/plexui/PlexUiApp*;->**(**)**
+Ldev/wattz/plexui/MainActivity*;
+HSPLdev/wattz/plexui/MainActivity*;->**(**)**
+Ldev/wattz/plexui/ui/PlexUiRoot*;
+HSPLdev/wattz/plexui/ui/PlexUiRoot*;->**(**)**
+Ldev/wattz/plexui/ui/MainShell*;
+HSPLdev/wattz/plexui/ui/MainShell*;->**(**)**
+Ldev/wattz/plexui/ui/home/*;
+HSPLdev/wattz/plexui/ui/home/*;->**(**)**
+Ldev/wattz/plexui/ui/kit/MediaCard*;
+HSPLdev/wattz/plexui/ui/kit/MediaCard*;->**(**)**
+Ldev/wattz/plexui/ui/kit/TitleArt*;
+HSPLdev/wattz/plexui/ui/kit/TitleArt*;->**(**)**
+Ldev/wattz/plexui/ui/theme/*;
+HSPLdev/wattz/plexui/ui/theme/*;->**(**)**
+Ldev/wattz/plexui/data/SessionStore*;
+HSPLdev/wattz/plexui/data/SessionStore*;->**(**)**
+Ldev/wattz/plexui/data/HomeSnapshotStore*;
+HSPLdev/wattz/plexui/data/HomeSnapshotStore*;->**(**)**
+Landroidx/datastore/**;
+HSPLandroidx/datastore/**->**(**)**
+Landroidx/activity/**;
+HSPLandroidx/activity/**->**(**)**
+# Compose, TV Material3, Navigation, Lifecycle, Coroutines & Coil run on Cold Start Frame 1:
+Landroidx/compose/runtime/**;
+HSPLandroidx/compose/runtime/**->**(**)**
+Landroidx/compose/ui/**;
+HSPLandroidx/compose/ui/**->**(**)**
+Landroidx/compose/foundation/**;
+HSPLandroidx/compose/foundation/**->**(**)**
+Landroidx/compose/animation/**;
+HSPLandroidx/compose/animation/**->**(**)**
+Landroidx/tv/material3/**;
+HSPLandroidx/tv/material3/**->**(**)**
+Landroidx/navigation/**;
+HSPLandroidx/navigation/**->**(**)**
+Landroidx/lifecycle/**;
+HSPLandroidx/lifecycle/**->**(**)**
+Lkotlinx/coroutines/**;
+HSPLkotlinx/coroutines/**->**(**)**
+Lcoil3/**;
+HSPLcoil3/**->**(**)**
+
+# ---- Hot + Post-startup app paths (NO startup flag) ----
+HPLdev/wattz/plexui/ui/browse/**->**(**)**
+HPLdev/wattz/plexui/ui/detail/**->**(**)**
+HPLdev/wattz/plexui/ui/title/**->**(**)**
+HPLdev/wattz/plexui/ui/search/**->**(**)**
+HPLdev/wattz/plexui/ui/watchlist/**->**(**)**
+HPLdev/wattz/plexui/ui/downloads/**->**(**)**
+HPLdev/wattz/plexui/ui/player/**->**(**)**
+HPLdev/wattz/plexui/ui/components/**->**(**)**
+HPLdev/wattz/plexui/ui/kit/**->**(**)**
+HPLdev/wattz/plexui/data/CatalogRepository*;->**(**)**
+HPLdev/wattz/plexui/data/PlexServerApi*;->**(**)**
+HPLdev/wattz/plexui/data/PlexDiscoverApi*;->**(**)**
+HPLdev/wattz/plexui/data/PlexModels*;->**(**)**
+HPLdev/wattz/plexui/data/LibraryBrowse*;->**(**)**
+HPLdev/wattz/plexui/data/StagedSearch*;->**(**)**
+HPLdev/wattz/plexui/data/HomeRecommendations*;->**(**)**
+HPLdev/wattz/plexui/data/DiscoverBrowse*;->**(**)**
+HPLdev/wattz/plexui/data/Downloads*;->**(**)**
+
+# ---- Hot + Post-startup network & video libraries (NO startup flag) ----
+HPLokhttp3/**->**(**)**
+HPLokio/**->**(**)**
+HPLkotlinx/serialization/**->**(**)**
+HPLandroidx/media3/common/**->**(**)**
+HPLandroidx/media3/exoplayer/**->**(**)**
+HPLandroidx/media3/datasource/**->**(**)**
+HPLandroidx/media3/ui/**->**(**)**

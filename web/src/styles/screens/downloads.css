@@ -1,0 +1,317 @@
+/* Downloads: Home row cards (Round 9) and the W12 Downloads list (round 2) */
+.download-card {
+  width: calc(150 * var(--u));
+}
+
+.download-card.is-fluid {
+  width: 100%;
+}
+
+.download-card-caption {
+  min-height: calc(max(18px, calc(20 * var(--u))) + 2 * var(--u) + 2 * max(16px, calc(18 * var(--u))));
+}
+
+.download-card-title {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.download-card-line {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+}
+
+.download-card-line.is-failed {
+  color: var(--st-fail);
+}
+
+/* ---- W12 Downloads list ---- */
+.downloads-body {
+  display: flex;
+  flex-direction: column;
+  gap: calc(6 * var(--u));
+  padding: calc(12 * var(--u)) var(--safe-h) calc(48 * var(--u));
+}
+
+.downloads-titleline {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: calc(16 * var(--u));
+}
+
+.downloads-titleline h1,
+.downloads-message,
+.dl-head {
+  margin: 0;
+}
+
+.downloads-message {
+  color: var(--muted-aa);
+  padding-top: calc(12 * var(--u));
+}
+
+.downloads-summary {
+  display: flex;
+  flex-wrap: wrap;
+  gap: calc(10 * var(--u));
+}
+
+.downloads-sum {
+  display: inline-flex;
+  align-items: center;
+  gap: calc(8 * var(--u));
+  height: var(--chip-h);
+  padding: 0 calc(14 * var(--u));
+  border-radius: var(--r-ctrl);
+  background: var(--surface);
+  font-size: var(--fs-body);
+  font-weight: 500;
+  color: var(--text-soft);
+}
+
+.downloads-sum b {
+  color: var(--text);
+  font-size: var(--fs-cap);
+  font-weight: 600;
+}
+
+.dl-dot {
+  width: calc(8 * var(--u));
+  height: calc(8 * var(--u));
+  border-radius: 50%;
+  flex: none;
+  background: var(--accent);
+}
+
+.dl-dot.is-wait { background: var(--st-wait); }
+.dl-dot.is-ready { background: var(--st-ready); }
+.dl-dot.is-fail { background: var(--st-fail); }
+
+.downloads-list {
+  display: flex;
+  flex-direction: column;
+  gap: calc(6 * var(--u));
+}
+
+.dl-head {
+  display: flex;
+  align-items: baseline;
+  gap: calc(12 * var(--u));
+  padding: calc(6 * var(--u)) calc(8 * var(--u)) 0;
+  font-size: var(--fs-cap);
+  line-height: calc(24 * var(--u));
+  font-weight: 600;
+}
+
+.dl-head.is-big {
+  font-size: var(--fs-h3);
+  padding-top: calc(10 * var(--u));
+}
+
+.dl-head.is-failed { color: var(--st-fail); }
+
+.dl-head .n {
+  color: var(--muted-aa);
+  font-size: var(--fs-body);
+  font-weight: 400;
+}
+
+/* One list row: thumb, title and detail, then the status column. Focus is the cream fill only. */
+.dl-row {
+  display: grid;
+  grid-template-columns: calc(34 * var(--u)) minmax(0, 1fr) calc(300 * var(--u));
+  align-items: center;
+  gap: calc(16 * var(--u));
+  height: calc(54 * var(--u));
+  padding: 0 calc(16 * var(--u)) 0 calc(8 * var(--u));
+  border: 0;
+  border-radius: calc(12 * var(--u));
+  background: transparent;
+  color: var(--text);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  animation: rh-fade-in var(--mo-swap-in) var(--mo-ease-out) both;
+}
+
+.dl-row.is-child {
+  height: calc(40 * var(--u));
+}
+
+.dl-row:focus {
+  outline: none;
+}
+
+/* Focus: the cream fill as a cut (MOTION-SPEC 5.5: list rows are fill only, no scale). */
+.dl-row:focus-visible,
+html[data-input='keyboard'] .dl-row:focus {
+  background: var(--focus-fill);
+  color: var(--focus-ink);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .dl-row:hover {
+    background: var(--focus-fill);
+    color: var(--focus-ink);
+  }
+}
+
+.dl-thumb {
+  width: calc(34 * var(--u));
+  height: calc(50 * var(--u));
+  border-radius: calc(4 * var(--u));
+  overflow: hidden;
+  background: var(--surface);
+  display: grid;
+  place-items: center;
+}
+
+.dl-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.dl-thumb.is-empty { background: transparent; }
+.dl-thumb.is-icon { background: var(--raised); }
+.dl-thumb.is-icon svg { width: calc(18 * var(--u)); height: calc(18 * var(--u)); }
+
+.dl-text {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.dl-title,
+.dl-detail {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.dl-title {
+  font-size: var(--fs-cap);
+  line-height: calc(22 * var(--u));
+  font-weight: 600;
+}
+
+.dl-row.is-child .dl-title {
+  font-size: var(--fs-body);
+  font-weight: 500;
+  color: var(--text-soft);
+}
+
+.dl-title small {
+  margin-left: calc(8 * var(--u));
+  font-size: var(--fs-body);
+  font-weight: 400;
+  color: var(--muted-aa);
+}
+
+.dl-detail {
+  font-size: calc(15 * var(--u));
+  line-height: calc(19 * var(--u));
+  color: var(--muted-aa);
+}
+
+.dl-end {
+  display: flex;
+  flex-direction: column;
+  gap: calc(6 * var(--u));
+  min-width: 0;
+  font-size: var(--fs-body);
+  line-height: calc(20 * var(--u));
+  color: var(--text-soft);
+}
+
+.dl-line {
+  display: flex;
+  justify-content: space-between;
+  gap: calc(10 * var(--u));
+  white-space: nowrap;
+}
+
+.dl-st {
+  display: inline-flex;
+  align-items: center;
+  gap: calc(7 * var(--u));
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-weight: 500;
+  color: var(--accent);
+}
+
+.dl-st::before {
+  content: '';
+  width: calc(8 * var(--u));
+  height: calc(8 * var(--u));
+  border-radius: 50%;
+  flex: none;
+  background: currentColor;
+}
+
+.dl-end.is-wait .dl-st { color: var(--st-wait); }
+.dl-end.is-ready .dl-st { color: var(--st-ready); }
+.dl-end.is-fail .dl-st { color: var(--st-fail); }
+
+/* Text that changes in place: the new words fade in after the old ones' slot (Std 4.4). */
+.dl-swap {
+  animation: rh-fade-in var(--mo-swap-in) var(--mo-ease-out) var(--mo-swap-out) both;
+}
+
+.dl-bar {
+  position: relative;
+  height: calc(4 * var(--u));
+  border-radius: calc(2 * var(--u));
+  background: rgba(244, 241, 234, 0.22);
+  overflow: hidden;
+}
+
+/* Drawn full width and scaled on X (Std 4.7): one step per poll. */
+.dl-bar i {
+  position: absolute;
+  inset: 0;
+  background: var(--accent);
+  transform-origin: left center;
+  transition: transform var(--mo-bar) var(--mo-ease-out);
+}
+
+.dl-end.is-wait .dl-bar i { background: var(--st-wait); }
+.dl-end.is-fail .dl-bar i { background: var(--st-fail); }
+
+.dl-row:is(:focus-visible, :hover) :is(.dl-title small, .dl-detail, .dl-end, .dl-st, .dl-hint),
+html[data-input='keyboard'] .dl-row:focus :is(.dl-title small, .dl-detail, .dl-end, .dl-st, .dl-hint),
+.dl-row.is-child:is(:focus-visible, :hover) .dl-title,
+html[data-input='keyboard'] .dl-row.is-child:focus .dl-title {
+  color: var(--focus-ink);
+}
+
+.dl-row:is(:focus-visible, :hover) .dl-end.is-fail .dl-st::before,
+html[data-input='keyboard'] .dl-row:focus .dl-end.is-fail .dl-st::before { background: #d2402a; }
+.dl-row:is(:focus-visible, :hover) :is(.dl-bar, .dl-thumb.is-icon),
+html[data-input='keyboard'] .dl-row:focus :is(.dl-bar, .dl-thumb.is-icon) { background: rgba(15, 17, 23, 0.18); }
+.dl-row:is(:focus-visible, :hover) .dl-bar i,
+html[data-input='keyboard'] .dl-row:focus .dl-bar i { background: var(--focus-ink); }
+
+.dl-hint {
+  color: var(--muted-aa);
+}
+
+/* Phone: the status sits under the title (W12 f5). */
+@media (max-width: 640px) {
+  .dl-row {
+    grid-template-columns: calc(34 * var(--u)) minmax(0, 1fr);
+    height: auto;
+    padding: calc(8 * var(--u)) 0;
+    gap: calc(12 * var(--u));
+  }
+
+  .dl-end {
+    grid-column: 2;
+  }
+}

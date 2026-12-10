@@ -1,0 +1,287 @@
+/* Reelhouse tokens: DS-A Marquee (round 2). Mirrors app/.../ui/theme/Theme.kt and Motion.kt.
+   Focus language: cream = focus only (fill on text controls, ring on art); coral = primary action
+   and progress only, stays coral under focus with a cream ring; selected = one coral underline.
+   Layout breakpoints: tablet is <= 959px so any 960 to 1920 css-px window keeps the TV layout. */
+
+:root {
+  color-scheme: dark;
+
+  /* Responsive unit: --u is clamped for desktop and 1px at <= 959px.
+     --dp stays compatible with unmigrated screens at desktop and becomes 1px on tablet/phone. */
+  --u: clamp(1px, calc(100vw / 960), 1.25px);
+  --dp: calc(100vw / 960);
+
+  /* Colour */
+  --bg: #0f1117;
+  --surface: #1a1d26;
+  --raised: #2b3142;
+  --raised-2: #363d52;
+  --text: #f4f1ea;
+  --muted: #8a91a5;
+  --muted-aa: #a7aec0;
+  --accent: #ff5c39;
+  --line: rgba(244, 241, 234, 0.10);
+  --scrim: rgba(15, 17, 23, 0.78);
+  --glass: rgba(20, 23, 31, 0.9);
+  --text-soft: #d9d5cb;
+  --danger: #ffb9ad;
+  --ink-soft: var(--text-soft);
+  --dim: #8a91a5;
+  --accent-ink: #fff8f2;
+
+  /* Status: one meaning each, for badges, dots and progress fills. Coral is never a status. */
+  --st-ready: #f4f1ea;
+  --st-wait: #f2b84b;
+  --st-fail: #ff8a7a;
+
+  /* Opaque surfaces: the scrolled header and panels. Never a translucent full-screen layer. */
+  --hdr-solid: #0f1117;
+  --panel: #161922;
+  --badge-fill: rgba(10, 11, 15, 0.86);
+  --badge-edge: rgba(244, 241, 234, 0.38);
+
+  /* Glass controls (R4). Every non-primary control rests on the same faint neutral tint with one
+     hairline, so the backdrop shows through. Focus and hover are always the cream fill with dark
+     ink. Same values as PlexColors in the TV theme. */
+  --glass-fill: rgba(51, 53, 59, 0.42);
+  --glass-edge: rgba(244, 241, 234, 0.18);
+  --glass-selected: rgba(244, 241, 234, 0.18);
+  --glass-ring: inset 0 0 0 1px var(--glass-edge);
+  --glass-label-shadow: 0 1px 4px rgba(0, 0, 0, 0.4);
+  --focus-fill: var(--text);
+  --focus-ink: var(--bg);
+  /* Cream ring on art (inset 0 0 0 3dp) and around coral primaries (3dp gap, 3dp ring). */
+  --focus-ring: 0 0 0 var(--focus-border) var(--focus-fill);
+  --focus-ring-gap: 0 0 0 calc(3 * var(--u)) var(--bg), 0 0 0 calc(6 * var(--u)) var(--focus-fill);
+  /* The one selected mark: coral underline 3 x 22dp (tabs, chips, segments), bar on list rows. */
+  --sel-mark: var(--accent);
+  --sel-h: 3px;
+  --sel-w: calc(22 * var(--u));
+
+  /* Type: DS-A 64 / 40 / 28 / 20 / 18 / 16 / 14. TV floor: 16 body, 18 captions under art. */
+  --fs-display: calc(64 * var(--u));
+  --fs-h1: calc(40 * var(--u));
+  --fs-h2: calc(28 * var(--u));
+  --fs-h3: calc(20 * var(--u));
+  --fs-cap: calc(18 * var(--u));
+  --fs-body: calc(16 * var(--u));
+  --fs-small: calc(14 * var(--u));
+
+  /* Density shared with TV (PlexDensity): poster grids and their skeletons use 7 columns. */
+  --grid-cols: 7;
+  --gap-poster: calc(12 * var(--u));
+  --gap-land: calc(16 * var(--u));
+  --grid: calc(8 * var(--u));
+
+  /* Shape and safe area */
+  --safe-h: calc(48 * var(--u));
+  --safe-top: calc(27 * var(--u));
+  --focus-border: calc(3 * var(--u));
+  --top-tabs-reserved: calc(84 * var(--u));
+  --bottom-tabs-height: calc(64px + env(safe-area-inset-bottom, 0px));
+  /* Radii. Free-standing controls (buttons, chips, tabs, toasts) are capsules like the header.
+     Content keeps corners: badges and tags 6, rows inside panels 8, cards 10, panels 12, dialogs 18. */
+  --r-chip: calc(6 * var(--u));
+  --r-badge: calc(6 * var(--u));
+  --ctrl-h: max(40px, calc(44 * var(--u)));
+  --chip-h: max(32px, calc(34 * var(--u)));
+  --badge-h: calc(24 * var(--u));
+  --r-ctrl: calc(8 * var(--u));
+  --r-card: calc(10 * var(--u));
+  --r-panel: calc(12 * var(--u));
+  --r-dialog: calc(18 * var(--u));
+  --r-pill: 9999px;
+
+  /* Motion: DS-A tokens (MOTION-SPEC.md section 3). Budget: transform and opacity only,
+     80 to 260 ms or a cut, nothing loops except skeletons and the sign-in wait label. */
+  --mo-focus: 120ms;      /* card and button scale; ring/fill hand off as a cut */
+  --mo-press: 80ms;       /* press dip going down; it returns with --mo-focus (160ms pair) */
+  --mo-swap-out: 90ms;    /* text leaving */
+  --mo-swap-in: 120ms;    /* text arriving */
+  --mo-enter: 180ms;      /* page and overlay entry, content rises --rise */
+  --mo-stagger: 40ms;     /* between entry bands */
+  --mo-art: 250ms;        /* backdrop crossfade */
+  --mo-art-shift: calc(12 * var(--u));
+  --mo-slide: 240ms;      /* row and section scroll, list reflow */
+  --mo-drawer: 260ms;
+  --mo-leave: 200ms;
+  --mo-hud-out: 250ms;
+  --mo-menu: 120ms;
+  --mo-settle: 150ms;     /* a wait: focus sits on a tab/chip/season/scope before its view loads */
+  --mo-bar: 200ms;        /* progress scaleX */
+  --mo-rest: 300ms;       /* a wait: focus rests this long before art or detail text follows */
+  --mo-held: 110ms;       /* held-key pace */
+  --mo-ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);  /* arrive */
+  --mo-ease-in: cubic-bezier(0.4, 0, 1, 1);       /* leave */
+  --mo-scale-card: 1.04;  /* posters, landscape cards, genre tiles */
+  --mo-scale-btn: 1.04;   /* buttons, chips */
+  --mo-scale-row: 1.02;   /* wide cards: best match, Ready cards, server cards */
+  --mo-scale-key: 1.06;   /* small targets: keyboard keys, player transport */
+  --mo-press-dip: 0.04;
+  --mo-pop: 0.96;
+  --mo-rise: calc(12 * var(--u));
+  --mo-dim: 0.6;          /* results waiting for a new query */
+
+  /* Older names, mapped onto DS-A tokens so screens keep working. */
+  --dur-press: var(--mo-press);
+  --dur-exit: var(--mo-swap-out);
+  --dur-out: var(--mo-swap-in);
+  --dur-fast: var(--mo-focus);
+  --dur-reveal: var(--mo-enter);
+  --dur-std: var(--mo-leave);
+  --dur-page: var(--mo-enter);
+  --dur-row: var(--mo-slide);
+  --dur-hud-out: var(--mo-hud-out);
+  --dur-panel: var(--mo-drawer);
+  --dur-emph: var(--mo-slide); /* was 300ms; a tween may not use the --mo-rest wait */
+  --dur-slow: 400ms;
+  --dur-trailer: 600ms;
+
+  /* Easing: arrive (fast start, soft landing) and leave. */
+  --ease-enter: var(--mo-ease-out);
+  --ease-exit: var(--mo-ease-in);
+  --scale-card: var(--mo-scale-card);
+  --scale-btn: var(--mo-scale-btn);
+  --scale-row: var(--mo-scale-row);
+  --press: var(--mo-press-dip);
+  --rise: var(--mo-rise);
+  --pop: var(--mo-pop);
+}
+
+/* Tablet breakpoint (641px to 959px). 960px and up is the TV layout. */
+@media (max-width: 959px) {
+  :root {
+    --u: 1px;
+    --dp: 1px;
+    --safe-h: 28px;
+    --safe-top: 20px;
+    --top-tabs-reserved: 76px;
+  }
+}
+
+/* Phone breakpoint (<= 640px) */
+@media (max-width: 640px) {
+  :root {
+    --u: 1px;
+    --dp: 1px;
+    --safe-h: 16px;
+    --safe-top: calc(12px + env(safe-area-inset-top, 0px));
+    --top-tabs-reserved: calc(58px + env(safe-area-inset-top, 0px));
+  }
+}
+
+/* Shared keyframes */
+@keyframes rh-fade-in {
+  from { opacity: 0; }
+}
+
+@keyframes rh-fade-out {
+  to { opacity: 0; }
+}
+
+@keyframes rh-rise-in {
+  from {
+    opacity: 0;
+    translate: 0 var(--rise);
+  }
+}
+
+@keyframes rh-drop-in {
+  from {
+    opacity: 0;
+    translate: 0 calc(var(--rise) * -1);
+  }
+}
+
+@keyframes rh-panel-in {
+  from { translate: 100% 0; }
+}
+
+@keyframes rh-panel-out {
+  to { translate: 100% 0; }
+}
+
+@keyframes rh-sheet-in {
+  from { translate: 0 100%; }
+}
+
+@keyframes rh-sheet-out {
+  to { translate: 0 100%; }
+}
+
+@keyframes rh-pop-in {
+  from {
+    opacity: 0;
+    scale: var(--pop);
+  }
+}
+
+@keyframes rh-pop-out {
+  to {
+    opacity: 0;
+    scale: var(--pop);
+  }
+}
+
+@keyframes rh-spin {
+  to { rotate: 360deg; }
+}
+
+@keyframes rh-pulse {
+  50% { opacity: 0.55; }
+}
+
+/* Reduced motion: system preference (unless explicitly overridden to off) or app setting On. */
+@media (prefers-reduced-motion: reduce) {
+  html:not([data-reduce-motion='false']) *,
+  html:not([data-reduce-motion='false']) *::before,
+  html:not([data-reduce-motion='false']) *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-delay: 0ms !important;
+  }
+
+  html:not([data-reduce-motion='false']) .kit-spinner {
+    animation-duration: 800ms !important;
+  }
+
+  html:not([data-reduce-motion='false']) .media-card-frame:focus-visible,
+  html:not([data-reduce-motion='false']) .media-card-frame:hover,
+  html:not([data-reduce-motion='false']) .genre-tile:focus-visible,
+  html:not([data-reduce-motion='false']) .genre-tile:hover,
+  html:not([data-reduce-motion='false']) .plex-action-btn:focus-visible,
+  html:not([data-reduce-motion='false']) .kit-btn:focus-visible,
+  html:not([data-reduce-motion='false']) .kit-icon-btn:focus-visible,
+  html:not([data-reduce-motion='false']) .kit-chip:focus-visible,
+  html:not([data-reduce-motion='false']) .kit-seg-btn:focus-visible,
+  html:not([data-reduce-motion='false']) [data-pressed='true'] {
+    transform: none !important;
+    scale: none !important;
+  }
+}
+
+html[data-reduce-motion='true'] *,
+html[data-reduce-motion='true'] *::before,
+html[data-reduce-motion='true'] *::after {
+  transition-duration: 0.01ms !important;
+  animation-duration: 0.01ms !important;
+  animation-delay: 0ms !important;
+}
+
+html[data-reduce-motion='true'] .kit-spinner {
+  animation-duration: 800ms !important;
+}
+
+html[data-reduce-motion='true'] .media-card-frame:focus-visible,
+html[data-reduce-motion='true'] .media-card-frame:hover,
+html[data-reduce-motion='true'] .genre-tile:focus-visible,
+html[data-reduce-motion='true'] .genre-tile:hover,
+html[data-reduce-motion='true'] .plex-action-btn:focus-visible,
+html[data-reduce-motion='true'] .kit-btn:focus-visible,
+html[data-reduce-motion='true'] .kit-icon-btn:focus-visible,
+html[data-reduce-motion='true'] .kit-chip:focus-visible,
+html[data-reduce-motion='true'] .kit-seg-btn:focus-visible,
+html[data-reduce-motion='true'] [data-pressed='true'] {
+  transform: none !important;
+  scale: none !important;
+}

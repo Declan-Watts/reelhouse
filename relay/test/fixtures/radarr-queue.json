@@ -1,0 +1,49 @@
+{
+  "page": 1,
+  "pageSize": 200,
+  "sortKey": "timeleft",
+  "sortDirection": "ascending",
+  "totalRecords": 5,
+  "records": [
+    {
+      "id": 101, "movieId": 11, "downloadId": "SABnzbd_nzo_aaa",
+      "movie": { "id": 11, "title": "Dune: Part Two", "year": 2024, "tmdbId": 693134, "imdbId": "tt15239678", "path": "/movies/Dune Part Two (2024)" },
+      "title": "Dune.Part.Two.2024.2160p.WEB-DL.mkv",
+      "size": 10000000000, "sizeleft": 5800000000, "timeleft": "00:12:30",
+      "estimatedCompletionTime": "2026-12-08T12:12:30Z",
+      "status": "downloading", "trackedDownloadStatus": "ok", "trackedDownloadState": "downloading",
+      "statusMessages": [], "downloadClient": "SABnzbd", "indexer": "NZBgeek (Prowlarr)", "protocol": "usenet",
+      "outputPath": "/downloads/incomplete/Dune.Part.Two.2024"
+    },
+    {
+      "id": 102, "movieId": 12, "downloadId": "SABnzbd_nzo_bbb",
+      "movie": { "id": 12, "title": "Oppenheimer", "year": 2023, "tmdbId": 872585, "imdbId": "tt15398776", "path": "/movies/Oppenheimer (2023)" },
+      "size": 8000000000, "sizeleft": 0, "timeleft": "00:00:00",
+      "status": "completed", "trackedDownloadStatus": "ok", "trackedDownloadState": "importPending",
+      "downloadClient": "SABnzbd", "indexer": "NZBgeek (Prowlarr)", "outputPath": "/downloads/complete/Oppenheimer.2023"
+    },
+    {
+      "id": 103, "movieId": 13, "downloadId": "SABnzbd_nzo_ccc",
+      "movie": { "id": 13, "title": "The Batman", "year": 2022, "tmdbId": 414906, "imdbId": "tt1877830" },
+      "size": 6000000000, "sizeleft": 6000000000,
+      "status": "failed", "trackedDownloadStatus": "error", "trackedDownloadState": "failed",
+      "errorMessage": "Aborted, cannot be completed - https://sabnzbd.org/not-complete",
+      "downloadClient": "SABnzbd", "indexer": "NZBgeek (Prowlarr)"
+    },
+    {
+      "id": 104, "movieId": 14, "downloadId": "SABnzbd_nzo_ddd",
+      "movie": { "id": 14, "title": "Barbie", "year": 2023, "tmdbId": 346698, "imdbId": "tt1517268" },
+      "size": 4000000000, "sizeleft": 4000000000, "timeleft": "00:00:00",
+      "status": "queued", "trackedDownloadStatus": "ok", "trackedDownloadState": "downloading",
+      "downloadClient": "SABnzbd", "indexer": "NZBgeek (Prowlarr)"
+    },
+    {
+      "id": 105, "movieId": 15, "downloadId": "SABnzbd_nzo_eee",
+      "movie": { "id": 15, "title": "Arrival", "year": 2016, "tmdbId": 329865, "imdbId": "tt2543164" },
+      "size": 3000000000, "sizeleft": 0,
+      "status": "completed", "trackedDownloadStatus": "warning", "trackedDownloadState": "importBlocked",
+      "statusMessages": [{ "title": "Arrival.2016.mkv", "messages": ["Not a Custom Format upgrade for existing movie file(s). /movies/Arrival (2016)/Arrival.mkv"] }],
+      "downloadClient": "SABnzbd", "indexer": "NZBgeek (Prowlarr)", "outputPath": "/downloads/complete/Arrival.2016"
+    }
+  ]
+}

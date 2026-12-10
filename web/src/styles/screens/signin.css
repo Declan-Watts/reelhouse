@@ -1,0 +1,313 @@
+/* A3 Welcome wall: sign-in (round 2, ACCOUNT). Units: 1 dp = var(--u) at TV size. */
+.signin-screen {
+  position: relative;
+  overflow: hidden;
+  width: 100%;
+  min-height: 100dvh;
+  background: var(--bg);
+  display: flex;
+  align-items: center;
+}
+
+/* The wall: one still layer, drawn once, never animated (MOTION-SPEC 5.7). */
+.signin-wall {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.signin-poster-wall {
+  position: absolute;
+  inset: -90px -14px;
+  display: grid;
+  grid-template-columns: repeat(8, calc(120 * var(--u)));
+  gap: calc(14 * var(--u));
+  opacity: 0.55;
+}
+
+.signin-wall.is-dim .signin-poster-wall {
+  opacity: 0.33;
+}
+
+.signin-wall-tile {
+  aspect-ratio: 2 / 3;
+  border-radius: var(--r-card);
+}
+
+.signin-wall-tile:nth-child(odd) {
+  transform: translateY(calc(-90 * var(--u)));
+}
+
+.signin-wall-tile.tone-0 { background: #2a2f3d; }
+.signin-wall-tile.tone-1 { background: #3a2c2a; }
+.signin-wall-tile.tone-2 { background: #233038; }
+.signin-wall-tile.tone-3 { background: #332a3a; }
+.signin-wall-tile.tone-4 { background: #2e3328; }
+.signin-wall-tile.tone-5 { background: #3a3326; }
+
+.signin-wall-scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    rgba(15, 17, 23, 0.96) 0%,
+    rgba(15, 17, 23, 0.82) 55%,
+    rgba(15, 17, 23, 0.55) 100%
+  );
+}
+
+.signin-layout {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: calc(36 * var(--u));
+  padding: 0 var(--safe-h) 0 calc(64 * var(--u));
+}
+
+.signin-promise {
+  width: calc(400 * var(--u));
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  gap: calc(16 * var(--u));
+}
+
+.signin-wordmark {
+  display: inline-flex;
+  align-items: center;
+  gap: calc(10 * var(--u));
+  font-size: calc(24 * var(--u));
+  font-weight: 600;
+}
+
+.signin-brand {
+  width: calc(28 * var(--u));
+  height: calc(28 * var(--u));
+  display: block;
+}
+
+.signin-promise-title {
+  margin: 0;
+  font-size: calc(52 * var(--u));
+  line-height: calc(58 * var(--u));
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.signin-promise-sub {
+  margin: 0;
+  font-size: calc(19 * var(--u));
+  line-height: calc(26 * var(--u));
+  color: var(--text-soft);
+}
+
+.signin-panel {
+  width: calc(420 * var(--u));
+  flex: none;
+  padding: calc(28 * var(--u));
+  border-radius: var(--r-panel);
+  background: var(--panel);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
+}
+
+.signin-panel.is-error {
+  box-shadow: 0 0 0 1px rgba(255, 138, 122, 0.45), 0 18px 40px rgba(0, 0, 0, 0.45);
+}
+
+/* Content swap (MOTION-SPEC 4.4): the new content arrives in 120 ms. The error colour is a cut. */
+.signin-swap {
+  animation: signin-swap-in var(--mo-swap-in) var(--ease-enter) both;
+}
+
+@keyframes signin-swap-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.signin-notice {
+  margin: 0 0 calc(12 * var(--u));
+  font-size: calc(17 * var(--u));
+  line-height: calc(22 * var(--u));
+}
+
+.signin-panel-title {
+  font-size: calc(20 * var(--u));
+  line-height: calc(26 * var(--u));
+  font-weight: 600;
+}
+
+.signin-steps {
+  list-style: none;
+  margin: calc(18 * var(--u)) 0 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: calc(10 * var(--u));
+}
+
+.signin-steps li {
+  display: flex;
+  align-items: center;
+  gap: calc(12 * var(--u));
+  font-size: calc(18 * var(--u));
+  line-height: calc(23 * var(--u));
+  color: var(--text-soft);
+}
+
+.signin-steps i {
+  font-style: normal;
+  width: calc(28 * var(--u));
+  height: calc(28 * var(--u));
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  flex: none;
+  background: var(--raised);
+  color: var(--text);
+  font-weight: 600;
+  font-size: calc(16 * var(--u));
+}
+
+.signin-panel-foot {
+  margin-top: calc(22 * var(--u));
+  min-height: var(--ctrl-h);
+  display: flex;
+  align-items: center;
+}
+
+/* Waiting label: one slow opacity pulse while Plex finishes (MOTION-SPEC 5.7). */
+.signin-wait {
+  display: inline-flex;
+  align-items: center;
+  gap: calc(8 * var(--u));
+  font-size: calc(17 * var(--u));
+  color: var(--st-wait);
+  animation: signin-pulse 1000ms linear infinite;
+}
+
+.signin-wait::before {
+  content: '';
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: currentColor;
+  flex: none;
+}
+
+@keyframes signin-pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.45; }
+}
+
+.signin-error-title {
+  display: flex;
+  align-items: center;
+  gap: calc(10 * var(--u));
+  color: var(--st-fail);
+  font-size: calc(20 * var(--u));
+  font-weight: 600;
+}
+
+.signin-error-title svg {
+  width: calc(22 * var(--u));
+  height: calc(22 * var(--u));
+}
+
+.signin-error-body {
+  margin: calc(10 * var(--u)) 0 calc(20 * var(--u));
+  font-size: calc(19 * var(--u));
+  line-height: calc(26 * var(--u));
+  color: var(--text-soft);
+}
+
+.signin-primary-btn {
+  min-height: 44px;
+}
+
+/* Reduce motion: no pulse (an infinite 0.01 ms animation would strobe), no swap fade. */
+@media (prefers-reduced-motion: reduce) {
+  html:not([data-reduce-motion='false']) .signin-wait,
+  html:not([data-reduce-motion='false']) .signin-swap {
+    animation: none;
+  }
+}
+
+html[data-reduce-motion='true'] .signin-wait,
+html[data-reduce-motion='true'] .signin-swap {
+  animation: none;
+}
+
+@media (max-width: 959px) {
+  .signin-layout {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 32px var(--safe-h);
+    gap: 28px;
+  }
+}
+
+/* Phone (A3 f6): the wall and the promise, one Sign in with Plex button. */
+@media (max-width: 640px) {
+  .signin-screen {
+    align-items: flex-end;
+  }
+
+  .signin-poster-wall {
+    grid-template-columns: repeat(4, 110px);
+    gap: 10px;
+  }
+
+  .signin-layout {
+    padding: 24px 24px calc(48px + env(safe-area-inset-bottom, 0px));
+    gap: 14px;
+  }
+
+  .signin-promise {
+    width: 100%;
+    gap: 14px;
+  }
+
+  .signin-wordmark {
+    font-size: 20px;
+  }
+
+  .signin-promise-title {
+    font-size: 34px;
+    line-height: 40px;
+  }
+
+  .signin-promise-sub {
+    font-size: 16px;
+    line-height: 22px;
+  }
+
+  .signin-panel {
+    width: 100%;
+    padding: 0;
+    background: transparent;
+    box-shadow: none;
+  }
+
+  .signin-panel.is-error {
+    padding: 20px;
+    background: var(--panel);
+  }
+
+  .signin-panel-title,
+  .signin-steps {
+    display: none;
+  }
+
+  .signin-panel-foot {
+    margin-top: 0;
+  }
+
+  .signin-primary-btn {
+    width: 100%;
+    min-height: 48px;
+    justify-content: center;
+  }
+}

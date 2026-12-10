@@ -1,0 +1,13 @@
+[
+  {
+    "id": 401, "seriesId": 22, "episodeId": 2201, "date": "2026-12-08T10:00:00Z", "eventType": "downloadFolderImported", "downloadId": "SABnzbd_nzo_sho5",
+    "sourceTitle": "Shogun.2024.S01E05.mkv", "data": { "importedPath": "/tv/Shogun/Season 1/Shogun S01E05.mkv" },
+    "series": { "id": 22, "title": "Shogun", "year": 2024, "tvdbId": 392573, "tmdbId": 126308, "imdbId": "tt2788316" },
+    "episode": { "id": 2201, "seasonNumber": 1, "episodeNumber": 5, "title": "Broken to the Fist" }
+  },
+  {
+    "id": 402, "seriesId": 22, "episodeId": 2202, "date": "2026-12-08T09:30:00Z", "eventType": "grabbed", "downloadId": "SABnzbd_nzo_sho6",
+    "series": { "id": 22, "title": "Shogun", "year": 2024, "tvdbId": 392573 },
+    "episode": { "id": 2202, "seasonNumber": 1, "episodeNumber": 6, "title": "Ladies of the Willow World" }
+  }
+]

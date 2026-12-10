@@ -1,0 +1,55 @@
+package dev.wattz.plexui.ui.watchlist
+
+/** W12 Watchlist strings (round 2). Shared words stay in Vocabulary. */
+internal object WatchlistCopy {
+    const val TITLE = "Watchlist"
+    const val SHELF_READY = "Ready to watch"
+    const val SHELF_ON_ITS_WAY = "On its way"
+    const val SHELF_ON_SERVER = "On your server"
+    const val ON_ITS_WAY_NOTE = "we move them up when they arrive"
+    const val SORT = "Sort"
+    const val SORT_TITLE = "Sort watchlist by"
+
+    const val EMPTY_TITLE = "Save it now. Watch it when it lands."
+    const val EMPTY_LINE =
+        "Save titles here. If a title isn't on your server yet, it waits here until it is, and moves to Ready to watch when it arrives."
+    const val BROWSE = "Browse"
+    const val TRENDING = "Trending now"
+    const val TRENDING_NOTE = "OK saves and requests it"
+    const val TRENDING_NOTE_MIXED = "OK saves it to your watchlist"
+    const val SAVED = "Saved"
+    const val SUGGESTIONS_FAILED = "Couldn't load suggestions"
+    const val SAVE_FAILED = "Couldn't save to your watchlist."
+    const val REMOVE_FAILED = "Couldn't remove from watchlist."
+    const val LOAD_FAILED = "Could not load your watchlist."
+    const val DETAILS = "Details"
+    const val REMOVE = "Remove from watchlist"
+
+    const val CHECKING = "Checking"
+    const val YOUR_SERVER = "your server"
+    const val NOT_OUT_YET = "Not out yet"
+    const val WAITING = "Waiting"
+    const val NOT_FOUND_YET = "not found yet"
+    const val STALLED = "Stalled"
+    const val PAUSED = "Paused"
+    const val IN_QUEUE = "In queue"
+    const val MOVING = "Moving"
+    const val TO_PLEX = "to Plex"
+    const val ARRIVING = "Arriving"
+    const val ALMOST_HERE = "almost here"
+    const val APPROVAL = "Approval"
+    const val SEARCHING = "Searching"
+    const val NO_COPY_YET = "no copy yet"
+    const val FAILED = "Failed"
+    const val UNDER_A_MINUTE = "Less than 1 min left"
+
+    fun saved(count: Int) = "$count saved"
+    fun arrivedCount(count: Int) = "Arrived from your watchlist · $count"
+    fun onItsWayCount(count: Int) = "$count · $ON_ITS_WAY_NOTE"
+    fun arrived(day: String) = "Arrived $day"
+    fun out(date: String) = "out $date"
+    fun at(percent: Int) = "at $percent%"
+    fun asked(day: String) = "asked $day"
+    fun savedToast(title: String, onServer: Boolean) =
+        if (onServer) "Saved $title to your watchlist." else "Saved $title. We'll download it."
+}

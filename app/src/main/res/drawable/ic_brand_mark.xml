@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Reelhouse app mark: ribbon R on a cream tile. Master SVG: brand/mark.svg -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="192dp"
+    android:height="192dp"
+    android:viewportWidth="512"
+    android:viewportHeight="512">
+    <path
+        android:fillColor="#F3E6D6"
+        android:pathData="M112,0 H400 A112,112 0 0,1 512,112 V400 A112,112 0 0,1 400,512 H112 A112,112 0 0,1 0,400 V112 A112,112 0 0,1 112,0 Z" />
+    <path
+        android:fillColor="#0E0C0B"
+        android:fillType="evenOdd"
+        android:pathData="M88,71 H286 C360,71 409,120 409,190 C409,250 372,294 300,302 L186,302 V442 H88 Z M189,144 H262 C289,144 307,166 307,190 C307,214 289,235 262,235 H189 Z" />
+    <group>
+        <clip-path android:pathData="M206.5,376 A57,57 0 0,1 206.5,262 A125,125 0 0,1 297.4,301.1 L430.5,442 L273.7,442 L214.5,379.4 A11,11 0 0,0 206.5,376 Z" />
+        <path
+            android:strokeColor="#E0552A"
+            android:strokeWidth="39"
+            android:pathData="M120,281 H206.5 A106,106 0 0,1 283.6,314.2 L430.8,470" />
+        <path
+            android:strokeColor="#F0A03A"
+            android:strokeWidth="39"
+            android:pathData="M120,319 H206.5 A68,68 0 0,1 255.9,340.3 L378.5,470" />
+        <path
+            android:strokeColor="#5A2D1A"
+            android:strokeWidth="39"
+            android:pathData="M120,357 H206.5 A30,30 0 0,1 228.3,366.4 L326.2,470" />
+    </group>
+</vector>

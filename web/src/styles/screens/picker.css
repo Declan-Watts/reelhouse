@@ -1,0 +1,241 @@
+/* A3 server pick: large cards over the dimmed wall (round 2, ACCOUNT). 1 dp = var(--u) at TV size. */
+.picker-screen {
+  position: relative;
+  overflow: hidden;
+  width: 100%;
+  min-height: 100dvh;
+  background: var(--bg);
+}
+
+.picker-content {
+  position: relative;
+  z-index: 1;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  padding: calc(64 * var(--u)) 0 calc(40 * var(--u));
+}
+
+.picker-head {
+  padding: 0 calc(64 * var(--u));
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: calc(8 * var(--u));
+}
+
+.picker-wordmark {
+  font-size: calc(22 * var(--u));
+}
+
+.picker-heading {
+  margin: 0;
+  font-size: calc(40 * var(--u));
+  line-height: calc(46 * var(--u));
+  font-weight: 600;
+}
+
+.picker-sub {
+  margin: 0;
+  max-width: calc(720 * var(--u));
+  font-size: calc(19 * var(--u));
+  line-height: calc(26 * var(--u));
+  color: var(--text-soft);
+}
+
+.server-cards {
+  display: flex;
+  gap: calc(24 * var(--u));
+  padding: calc(8 * var(--u)) calc(64 * var(--u));
+  margin-top: calc(28 * var(--u));
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.server-card {
+  width: calc(268 * var(--u));
+  height: calc(200 * var(--u));
+  flex: none;
+  border-radius: calc(16 * var(--u));
+  background: var(--surface);
+  color: var(--text);
+  padding: calc(20 * var(--u));
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: calc(6 * var(--u));
+  text-align: left;
+  transform: scale(1);
+  transition: transform var(--mo-focus) var(--ease-enter);
+}
+
+.server-card-icon {
+  width: calc(24 * var(--u));
+  height: calc(24 * var(--u));
+}
+
+.server-card-name {
+  margin-top: calc(6 * var(--u));
+  font-size: calc(22 * var(--u));
+  line-height: calc(28 * var(--u));
+  font-weight: 600;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+}
+
+.server-card-owner {
+  font-size: calc(16 * var(--u));
+  line-height: calc(21 * var(--u));
+  color: var(--muted-aa);
+}
+
+.server-card-foot {
+  margin-top: auto;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: calc(8 * var(--u));
+}
+
+.server-card-status {
+  flex: 1;
+  min-width: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: calc(7 * var(--u));
+  font-size: calc(16 * var(--u));
+  color: var(--muted-aa);
+}
+
+.server-card-status > span:last-child {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.server-card-status.is-current,
+.server-card-status.is-available { color: var(--st-ready); }
+.server-card-status.is-checking { color: var(--st-wait); }
+.server-card-status.is-unreachable { color: var(--st-fail); }
+
+.server-status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: currentColor;
+  flex: none;
+}
+
+.server-card-current {
+  height: calc(22 * var(--u));
+  padding: 0 calc(8 * var(--u));
+  border-radius: var(--r-badge);
+  box-shadow: inset 0 0 0 1px rgba(244, 241, 234, 0.5);
+  display: inline-flex;
+  align-items: center;
+  font-size: calc(14 * var(--u));
+  font-weight: 600;
+}
+
+/* Focus: cream fill is a cut; the card scales to 1.02 in 120 ms (MOTION-SPEC 5.7). */
+.server-card:focus-visible,
+html[data-input='keyboard'] .server-card:focus {
+  background: var(--focus-fill);
+  color: var(--focus-ink);
+  transform: scale(1.02);
+  z-index: 2;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .server-card:hover:not(:disabled) {
+    background: var(--focus-fill);
+    color: var(--focus-ink);
+    transform: scale(1.02);
+  }
+}
+
+.server-card:focus-visible .server-card-owner,
+html[data-input='keyboard'] .server-card:focus .server-card-owner,
+.server-card:focus-visible .server-card-status,
+html[data-input='keyboard'] .server-card:focus .server-card-status {
+  color: var(--focus-ink);
+}
+
+.server-card:focus-visible .server-card-status.is-unreachable .server-status-dot,
+html[data-input='keyboard'] .server-card:focus .server-card-status.is-unreachable .server-status-dot {
+  background: #d2402a;
+}
+
+.server-card:focus-visible .server-card-current,
+html[data-input='keyboard'] .server-card:focus .server-card-current {
+  box-shadow: inset 0 0 0 1px rgba(15, 17, 23, 0.5);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .server-card:hover:not(:disabled) .server-card-owner,
+  .server-card:hover:not(:disabled) .server-card-status {
+    color: var(--focus-ink);
+  }
+}
+
+.server-card:disabled {
+  opacity: 0.65;
+  cursor: default;
+}
+
+.picker-empty-block {
+  padding: 0 calc(64 * var(--u));
+  margin-top: calc(28 * var(--u));
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: calc(20 * var(--u));
+}
+
+.picker-error {
+  margin: 0;
+  font-size: calc(19 * var(--u));
+  color: var(--st-fail);
+}
+
+.picker-footer {
+  margin-top: auto;
+  padding: calc(24 * var(--u)) calc(64 * var(--u)) 0;
+  display: flex;
+  align-items: center;
+  gap: calc(8 * var(--u));
+  font-size: calc(17 * var(--u));
+  color: var(--muted-aa);
+}
+
+@media (max-width: 640px) {
+  .picker-content {
+    padding: calc(24px + env(safe-area-inset-top, 0px)) 0 calc(24px + env(safe-area-inset-bottom, 0px));
+  }
+
+  .picker-head,
+  .picker-empty-block,
+  .picker-footer {
+    padding-left: 20px;
+    padding-right: 20px;
+  }
+
+  .picker-heading {
+    font-size: 30px;
+    line-height: 36px;
+  }
+
+  .server-cards {
+    flex-direction: column;
+    padding: 8px 20px;
+  }
+
+  .server-card {
+    width: 100%;
+    height: auto;
+    min-height: 150px;
+  }
+}

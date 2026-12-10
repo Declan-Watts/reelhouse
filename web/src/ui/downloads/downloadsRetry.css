@@ -1,0 +1,44 @@
+/* R3 Try again: a pointer button over the status column of a failed W12 line. Not a focus stop. */
+.dl-row-wrap {
+  position: relative;
+}
+
+.dl-row-wrap > .dl-row {
+  width: 100%;
+}
+
+.dl-retry {
+  position: absolute;
+  top: 50%;
+  right: calc(16 * var(--u));
+  transform: translateY(-50%);
+  padding: calc(4 * var(--u)) calc(12 * var(--u));
+  border: 1px solid currentColor;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--text-soft);
+  font: inherit;
+  font-size: var(--fs-cap);
+  cursor: pointer;
+}
+
+.dl-retry:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+.dl-row-wrap:has(.dl-row:focus-visible) .dl-retry,
+html[data-input='keyboard'] .dl-row-wrap:has(.dl-row:focus) .dl-retry {
+  color: var(--focus-ink);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .dl-row-wrap:has(.dl-row:hover) .dl-retry {
+    color: var(--focus-ink);
+  }
+
+  .dl-retry:not(:disabled):hover {
+    background: var(--focus-ink);
+    color: var(--focus-fill);
+  }
+}

@@ -1,0 +1,475 @@
+/* A2 account menu and Settings list (round 2, ACCOUNT). 1 dp = var(--u) at TV size. */
+
+/* ---- Account menu: three items under the pill, no scrim ---- */
+.account-menu-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+}
+
+.account-menu {
+  position: absolute;
+  top: calc(66 * var(--u));
+  right: var(--safe-h);
+  width: calc(280 * var(--u));
+  padding: calc(8 * var(--u));
+  border-radius: calc(14 * var(--u));
+  background: var(--panel);
+  box-shadow: 0 0 0 1px var(--line), 0 20px 44px rgba(0, 0, 0, 0.55);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  transform-origin: top right;
+  animation: account-menu-in var(--mo-menu) var(--ease-enter) both;
+}
+
+.account-menu.is-closing {
+  animation: account-menu-out var(--mo-menu) var(--ease-exit) both;
+}
+
+@keyframes account-menu-in {
+  from { opacity: 0; transform: scale(0.96); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+@keyframes account-menu-out {
+  from { opacity: 1; transform: scale(1); }
+  to { opacity: 0; transform: scale(0.96); }
+}
+
+.account-menu-item {
+  display: flex;
+  align-items: center;
+  gap: calc(12 * var(--u));
+  min-height: 44px;
+  padding: calc(6 * var(--u)) calc(14 * var(--u));
+  border-radius: calc(10 * var(--u));
+  font-size: calc(18 * var(--u));
+  font-weight: 500;
+  color: var(--text);
+  text-align: left;
+}
+
+.account-menu-icon {
+  display: inline-flex;
+  width: calc(20 * var(--u));
+  height: calc(20 * var(--u));
+  color: var(--muted-aa);
+}
+
+.account-menu-icon svg {
+  width: 100%;
+  height: 100%;
+}
+
+.account-menu-item.is-danger,
+.account-menu-item.is-danger .account-menu-icon {
+  color: var(--st-fail);
+}
+
+.account-menu-item:focus-visible,
+html[data-input='keyboard'] .account-menu-item:focus {
+  background: var(--focus-fill);
+  color: var(--focus-ink);
+}
+
+.account-menu-item:focus-visible .account-menu-icon,
+html[data-input='keyboard'] .account-menu-item:focus .account-menu-icon {
+  color: var(--focus-ink);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .account-menu-item:hover,
+  .account-menu-item:hover .account-menu-icon {
+    background: var(--focus-fill);
+    color: var(--focus-ink);
+  }
+
+  .account-menu-item:hover .account-menu-icon {
+    background: transparent;
+  }
+}
+
+.account-menu-foot {
+  padding: calc(8 * var(--u)) calc(14 * var(--u)) calc(4 * var(--u));
+  font-size: calc(15 * var(--u));
+  line-height: calc(19 * var(--u));
+  color: var(--muted-aa);
+}
+
+/* ---- Settings: one list in two columns ---- */
+.settings-screen {
+  position: relative;
+  width: 100%;
+  height: 100dvh;
+  overflow: hidden;
+  background: var(--bg);
+}
+
+.settings-header {
+  display: flex;
+  align-items: baseline;
+  gap: calc(12 * var(--u));
+  padding: calc(36 * var(--u)) var(--safe-h) 0;
+}
+
+.settings-header .kit-btn {
+  align-self: center;
+}
+
+.settings-title {
+  margin: 0;
+  font-size: calc(28 * var(--u));
+  font-weight: 600;
+}
+
+.settings-title-sub {
+  font-size: calc(17 * var(--u));
+  color: var(--muted-aa);
+}
+
+.settings-columns {
+  position: absolute;
+  top: calc(84 * var(--u));
+  bottom: calc(64 * var(--u));
+  left: var(--safe-h);
+  right: var(--safe-h);
+  display: flex;
+  gap: calc(24 * var(--u));
+}
+
+.settings-col {
+  width: calc(420 * var(--u));
+  height: 100%;
+  overflow-y: auto;
+  scrollbar-width: none;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.settings-label {
+  padding: 0 calc(18 * var(--u)) calc(4 * var(--u));
+  font-size: calc(14 * var(--u));
+  line-height: calc(18 * var(--u));
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  font-weight: 600;
+  color: var(--muted-aa);
+}
+
+.settings-label.is-spaced {
+  margin-top: calc(8 * var(--u));
+}
+
+.settings-row {
+  width: 100%;
+  min-height: calc(52 * var(--u));
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: calc(16 * var(--u));
+  padding: calc(6 * var(--u)) calc(18 * var(--u));
+  border-radius: calc(12 * var(--u));
+  background: transparent;
+  color: var(--text);
+  text-align: left;
+  font-size: calc(18 * var(--u));
+}
+
+.settings-row-label {
+  flex: 1;
+  min-width: 0;
+  font-weight: 500;
+}
+
+.settings-row-value {
+  max-width: 55%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--text-soft);
+}
+
+.settings-row-chev {
+  width: calc(18 * var(--u));
+  height: calc(18 * var(--u));
+  flex: none;
+  color: var(--text-soft);
+}
+
+.settings-row.is-open {
+  background: var(--raised);
+}
+
+.settings-row.is-danger .settings-row-label {
+  color: var(--st-fail);
+}
+
+.settings-row.is-info {
+  cursor: default;
+}
+
+/* Focus: cream fill, a cut (MOTION-SPEC 5.8: list rows are fill only). Danger focus is cream too. */
+.settings-row:not(.is-info):focus-visible,
+html[data-input='keyboard'] .settings-row:not(.is-info):focus {
+  background: var(--focus-fill);
+  color: var(--focus-ink);
+}
+
+.settings-row:focus-visible .settings-row-value,
+.settings-row:focus-visible .settings-row-label,
+.settings-row:focus-visible .settings-row-chev,
+html[data-input='keyboard'] .settings-row:focus .settings-row-value,
+html[data-input='keyboard'] .settings-row:focus .settings-row-label,
+html[data-input='keyboard'] .settings-row:focus .settings-row-chev {
+  color: var(--focus-ink);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .settings-row:not(.is-info):hover {
+    background: var(--focus-fill);
+    color: var(--focus-ink);
+  }
+
+  .settings-row:not(.is-info):hover .settings-row-value,
+  .settings-row:not(.is-info):hover .settings-row-label,
+  .settings-row:not(.is-info):hover .settings-row-chev {
+    color: var(--focus-ink);
+  }
+}
+
+/* Toggle: thumb translateX 20 dp in 120 ms; the track colour is a cut. */
+.settings-toggle {
+  position: relative;
+  flex: none;
+  width: calc(46 * var(--u));
+  height: calc(26 * var(--u));
+  border-radius: 999px;
+  background: rgba(244, 241, 234, 0.22);
+}
+
+.settings-toggle::after {
+  content: '';
+  position: absolute;
+  left: calc(3 * var(--u));
+  top: calc(3 * var(--u));
+  width: calc(20 * var(--u));
+  height: calc(20 * var(--u));
+  border-radius: 50%;
+  background: var(--text);
+  transition: transform var(--mo-menu) var(--ease-enter);
+}
+
+.settings-toggle.is-on {
+  background: var(--accent);
+}
+
+.settings-toggle.is-on::after {
+  transform: translateX(calc(20 * var(--u)));
+  background: var(--accent-ink);
+}
+
+.settings-row:focus-visible .settings-toggle:not(.is-on),
+html[data-input='keyboard'] .settings-row:focus .settings-toggle:not(.is-on) {
+  background: rgba(15, 17, 23, 0.25);
+}
+
+.settings-row:focus-visible .settings-toggle.is-on,
+html[data-input='keyboard'] .settings-row:focus .settings-toggle.is-on {
+  box-shadow: 0 0 0 2px var(--focus-ink);
+}
+
+.settings-rule {
+  flex: none;
+  height: 1px;
+  margin: calc(8 * var(--u)) calc(18 * var(--u));
+  background: var(--line);
+}
+
+/* Choice list in place: pops from its top edge (scale 0.96, 120 ms); rows below follow. */
+.settings-choices {
+  flex: none;
+  margin: 2px 0 calc(6 * var(--u)) calc(18 * var(--u));
+  padding-left: calc(14 * var(--u));
+  box-shadow: inset 2px 0 0 var(--line);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  transform-origin: top center;
+  animation: settings-choices-in var(--mo-menu) var(--ease-enter) both;
+}
+
+@keyframes settings-choices-in {
+  from { opacity: 0; transform: scale(0.96); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+.settings-choice {
+  display: flex;
+  align-items: center;
+  gap: calc(12 * var(--u));
+  min-height: calc(40 * var(--u));
+  padding: calc(6 * var(--u)) calc(14 * var(--u));
+  border-radius: calc(10 * var(--u));
+  color: var(--text);
+  text-align: left;
+  font-size: calc(18 * var(--u));
+}
+
+.settings-choice-check {
+  width: calc(20 * var(--u));
+  height: calc(20 * var(--u));
+  flex: none;
+  color: var(--accent);
+}
+
+.settings-choice-check svg {
+  width: 100%;
+  height: 100%;
+}
+
+.settings-choice-label {
+  flex: 1;
+}
+
+.settings-choice-detail {
+  font-size: calc(16 * var(--u));
+  color: var(--muted-aa);
+}
+
+.settings-choice.is-danger {
+  color: var(--st-fail);
+}
+
+.settings-choice:focus-visible,
+html[data-input='keyboard'] .settings-choice:focus {
+  background: var(--focus-fill);
+  color: var(--focus-ink);
+}
+
+.settings-choice:focus-visible .settings-choice-check,
+.settings-choice:focus-visible .settings-choice-detail,
+html[data-input='keyboard'] .settings-choice:focus .settings-choice-check,
+html[data-input='keyboard'] .settings-choice:focus .settings-choice-detail {
+  color: var(--focus-ink);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .settings-choice:hover,
+  .settings-choice:hover .settings-choice-check,
+  .settings-choice:hover .settings-choice-detail {
+    color: var(--focus-ink);
+  }
+
+  .settings-choice:hover {
+    background: var(--focus-fill);
+  }
+}
+
+/* Help bar: fixed at the bottom; text swaps out 90 ms, in 120 ms after a 300 ms rest. */
+.settings-helpbar {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: calc(56 * var(--u));
+  display: flex;
+  align-items: center;
+  padding: 0 var(--safe-h);
+  background: var(--surface);
+  box-shadow: 0 -1px 0 var(--line);
+  font-size: calc(17 * var(--u));
+  color: var(--text-soft);
+}
+
+.settings-help-text {
+  display: flex;
+  gap: calc(14 * var(--u));
+  min-width: 0;
+  white-space: nowrap;
+  animation: settings-help-in var(--mo-swap-in) var(--ease-enter) var(--mo-swap-out) both;
+}
+
+.settings-help-text > span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.settings-help-text b {
+  color: var(--text);
+  font-weight: 600;
+}
+
+@keyframes settings-help-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* About and licences panel. */
+.settings-about-list {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.settings-read-row {
+  padding: calc(10 * var(--u)) calc(14 * var(--u));
+  border-radius: calc(12 * var(--u));
+}
+
+.settings-read-row:focus-visible,
+html[data-input='keyboard'] .settings-read-row:focus {
+  outline: none;
+  background: var(--raised);
+}
+
+.settings-read-title {
+  font-size: calc(18 * var(--u));
+  font-weight: 500;
+}
+
+.settings-read-body {
+  margin-top: 2px;
+  font-size: calc(16 * var(--u));
+  line-height: calc(21 * var(--u));
+  color: var(--muted-aa);
+}
+
+/* Tablet and phone: one column that scrolls; the help line shows under the focused or tapped row. */
+@media (max-width: 959px) {
+  .settings-screen {
+    height: auto;
+    min-height: 100dvh;
+    overflow: visible;
+    padding-bottom: calc(var(--bottom-tabs-height, 0px) + 72px);
+  }
+
+  .settings-columns {
+    position: static;
+    flex-direction: column;
+    gap: 8px;
+    padding: 16px var(--safe-h) 0;
+  }
+
+  .settings-col {
+    width: 100%;
+    height: auto;
+    overflow: visible;
+  }
+
+  .settings-helpbar {
+    position: fixed;
+    bottom: var(--bottom-tabs-height, 0px);
+    height: auto;
+    min-height: 48px;
+    padding: 10px var(--safe-h);
+    font-size: 15px;
+  }
+
+  .settings-help-text {
+    white-space: normal;
+    flex-direction: column;
+    gap: 2px;
+  }
+}

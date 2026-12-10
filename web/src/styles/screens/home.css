@@ -1,0 +1,548 @@
+.home-screen {
+  --home-card-width: calc(210 * var(--u));
+  --home-continue-height: calc(217 * var(--u));
+  --home-bottom-safe: calc(27 * var(--u));
+  position: relative;
+  width: 100%;
+  height: 100dvh;
+  overflow: hidden auto;
+  scrollbar-width: none;
+}
+
+.home-screen .kit-toast-host {
+  top: calc(var(--top-tabs-reserved) + 16px);
+}
+
+.home-screen::-webkit-scrollbar {
+  display: none;
+}
+
+/*
+ * Google TV style header (owner feedback on 1.0.12; TV heroGeometry() in TonightBand.kt). The focused
+ * title's art fills the top 70% of the page, right-aligned, faded only on the left and bottom; the
+ * hero text sits on the left; the Tonight band is a row of small 16:9 cards (5 to 6 per width) whose
+ * bottom sits at 80% of the page. In the rows ([data-in-rows]) the focused row sits at 47% (HOME_ROW_LINE
+ * in HomeScreen.tsx), the hero text rises above it, the band fades and the tabs slide away.
+ * Keep in step with bandArtSize() in tonightBand.ts.
+ */
+.home-screen {
+  --band-gap: calc(16 * var(--u));
+  --hero-pick-w: calc((100vw - 2 * var(--safe-h) - 4 * var(--band-gap)) / 5.25);
+  --hero-card-h: calc(var(--hero-pick-w) * 0.5625);
+  --hero-card-bottom: 80dvh;
+  --hero-band-label: calc(28 * var(--u));
+  --hero-text-bottom: calc(var(--hero-card-bottom) - var(--hero-card-h) - var(--hero-band-label) - 22 * var(--u));
+  --hero-row-line: 47dvh;
+  --hero-lift: max(0px, calc(var(--hero-text-bottom) - var(--hero-row-line) + 16 * var(--u)));
+}
+
+/* Sticky, zero-height layer at the top of the Home scroller: one art layer and the text, no focus. */
+.home-hero {
+  position: sticky;
+  z-index: 0;
+  top: 0;
+  height: 0;
+  pointer-events: none;
+}
+
+.home-hero-art {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 82%;
+  height: 70dvh;
+}
+
+.home-hero-art .plex-backdrop {
+  position: absolute;
+  inset: 0;
+  background: transparent;
+}
+
+.home-hero-art .plex-backdrop-img,
+.home-hero-art .plex-backdrop-video {
+  object-position: 50% 25%;
+}
+
+.home-hero-art .plex-backdrop-img {
+  transition-duration: var(--mo-art);
+}
+
+/* Only a left and a bottom fade (plus a light shade behind the tabs), so the art reads clearly. */
+.plex-backdrop.is-hero .plex-backdrop-scrim-h {
+  background: linear-gradient(90deg, var(--bg) 0%, rgb(15 17 23 / 80%) 14%, rgb(15 17 23 / 0%) 45%);
+}
+
+.plex-backdrop.is-hero .plex-backdrop-scrim-v {
+  background: linear-gradient(180deg, rgb(15 17 23 / 45%) 0%, rgb(15 17 23 / 0%) 20%, rgb(15 17 23 / 0%) 60%,
+    var(--bg) 96%);
+}
+
+.home-hero-text {
+  position: absolute;
+  top: 0;
+  left: var(--safe-h);
+  width: min(46vw, calc(460 * var(--u)));
+  height: var(--hero-text-bottom);
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  transition: transform var(--mo-slide) var(--ease-enter);
+}
+
+.home-screen[data-in-rows='true'] .home-hero-text {
+  transform: translateY(calc(-1 * var(--hero-lift)));
+}
+
+.home-hero-swap {
+  animation: home-hero-in var(--mo-art) linear both;
+}
+
+@keyframes home-hero-in {
+  from {
+    opacity: 0;
+  }
+}
+
+.home-hero-title {
+  display: flex;
+  align-items: flex-end;
+  height: calc(72 * var(--u));
+  max-width: calc(320 * var(--u));
+  overflow: clip;
+}
+
+.home-hero-title .kit-title-art {
+  height: 100%;
+  min-width: 0;
+}
+
+.home-hero-title .t-display-medium {
+  font-size: calc(28 * var(--u));
+  line-height: 1.15;
+  -webkit-line-clamp: 2;
+}
+
+.home-hero-line {
+  margin: calc(12 * var(--u)) 0 0;
+  overflow: hidden;
+  color: var(--text);
+  font-size: var(--fs-cap);
+  font-weight: 600;
+  line-height: calc(24 * var(--u));
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.home-hero-reason {
+  color: var(--accent);
+}
+
+.home-hero-sep {
+  margin: 0 calc(10 * var(--u));
+  color: var(--muted-aa);
+}
+
+.home-hero-synopsis {
+  display: -webkit-box;
+  margin: calc(6 * var(--u)) 0 0;
+  overflow: hidden;
+  color: var(--text-soft);
+  font-size: var(--fs-body);
+  line-height: calc(22 * var(--u));
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+/* The OK / options hints only make sense with a keyboard or remote. */
+.home-hero-hint {
+  display: none;
+  margin: calc(8 * var(--u)) 0 0;
+  color: var(--muted-aa);
+  font-size: calc(14 * var(--u));
+  line-height: calc(18 * var(--u));
+}
+
+html[data-input='keyboard'] .home-hero-hint {
+  display: block;
+}
+
+.home-band {
+  position: relative;
+  z-index: 1;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  height: calc(var(--hero-card-bottom) + 20 * var(--u));
+  padding: 0 var(--safe-h) calc(20 * var(--u));
+  transition: opacity var(--mo-focus) linear;
+}
+
+.home-screen[data-in-rows='true'] .home-band {
+  opacity: 0;
+}
+
+.home-band-label {
+  margin: 0;
+  height: var(--hero-band-label);
+  color: var(--text);
+  font-size: var(--fs-cap);
+  font-weight: 600;
+  line-height: calc(22 * var(--u));
+}
+
+.home-band-cards {
+  display: flex;
+  gap: var(--band-gap);
+}
+
+.home-band-card {
+  position: relative;
+  display: block;
+  flex: none;
+  width: var(--hero-pick-w);
+  height: var(--hero-card-h);
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  border-radius: var(--r-card);
+  overflow: hidden;
+  background: var(--surface);
+  color: var(--text);
+  text-align: left;
+}
+
+.home-band-card.is-resume {
+  width: calc(var(--hero-pick-w) * 1.25);
+}
+
+.home-band-art {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.home-band-shade {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, transparent 40%, rgb(15 17 23 / 92%) 100%);
+}
+
+.home-band-badge {
+  position: absolute;
+  z-index: 2;
+  top: calc(6 * var(--u));
+  left: calc(6 * var(--u));
+}
+
+/* Keep the kit focus ring above the card's text layers. */
+.home-band-card.media-card-frame::after {
+  z-index: 3;
+}
+
+.home-band-body {
+  position: absolute;
+  z-index: 2;
+  left: calc(8 * var(--u));
+  right: calc(8 * var(--u));
+  bottom: calc(10 * var(--u));
+  display: flex;
+}
+
+.home-band-title {
+  display: flex;
+  align-items: flex-end;
+  height: calc(28 * var(--u));
+  max-width: 70%;
+  overflow: clip;
+}
+
+.home-band-title .kit-title-art {
+  height: 100%;
+  min-width: 0;
+}
+
+.home-band-title .t-display-medium {
+  font-size: calc(16 * var(--u));
+  line-height: 1.1;
+  -webkit-line-clamp: 1;
+}
+
+/* Resume progress: the strip at the card's foot fills once when the band appears (MOTION-SPEC 5.1). */
+.home-band-bar i {
+  animation: home-band-bar-in var(--mo-bar) var(--ease-enter) both;
+}
+
+@keyframes home-band-bar-in {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+/*
+ * The pick card is the one focus stop. Play and Details are mouse targets only (tabIndex -1, no
+ * data-focusable), shown on hover; the kit .media-card-frame draws the cream ring and the 1.04 scale.
+ */
+.home-band-actions {
+  position: absolute;
+  z-index: 2;
+  top: calc(6 * var(--u));
+  right: calc(6 * var(--u));
+  display: flex;
+  gap: calc(6 * var(--u));
+  opacity: 0;
+}
+
+.home-band-actions .kit-btn {
+  min-width: calc(30 * var(--u));
+  min-height: calc(30 * var(--u));
+  padding: 0;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .home-band-card.is-pick:hover .home-band-actions {
+    opacity: 1;
+  }
+}
+
+.home-band-skeleton {
+  display: flex;
+  align-items: flex-end;
+  gap: var(--band-gap);
+  height: var(--hero-card-bottom);
+  padding: 0 var(--safe-h);
+  margin-bottom: calc(20 * var(--u));
+}
+
+.home-band-skeleton .skeleton-block {
+  flex: none;
+  width: var(--hero-pick-w);
+  height: var(--hero-card-h);
+  border-radius: var(--r-card);
+}
+
+.home-band-skeleton .skeleton-block.is-resume {
+  width: calc(var(--hero-pick-w) * 1.25);
+}
+
+/* In the rows, rows above the focused one fade out under the hero (HomeScreen sets data-above). */
+.home-screen [data-home-row='true'] {
+  transition: opacity var(--mo-focus) linear;
+}
+
+.home-screen[data-in-rows='true'] [data-home-row='true'][data-above='true'] {
+  opacity: 0;
+}
+
+/* The tabs slide away while focus is in the rows, as on TV; Up/Back to the band brings them back. */
+@media (min-width: 641px) {
+  .plex-shell-home .top-tabs {
+    transition:
+      transform var(--mo-slide) var(--ease-enter),
+      opacity var(--mo-focus) linear;
+  }
+
+  .plex-shell-home:has(.home-screen[data-in-rows='true']) .top-tabs:not(:focus-within) {
+    transform: translateY(-100%);
+    opacity: 0;
+  }
+
+  .plex-shell-home:has(.home-screen[data-in-rows='true']) .top-tabs:not(:focus-within) > * {
+    pointer-events: none;
+  }
+}
+
+/* H1 Continue Watching card: title in the app font on the art, no caption line (TV HomeContinueCard.kt). */
+.home-band-card.home-continue-card {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+}
+
+.home-continue-card .home-band-badge {
+  top: calc(6 * var(--u));
+  left: calc(6 * var(--u));
+}
+
+.home-continue-foot {
+  position: absolute;
+  z-index: 2;
+  left: calc(10 * var(--u));
+  right: calc(10 * var(--u));
+  bottom: calc(12 * var(--u));
+  display: flex;
+  align-items: flex-end;
+  gap: calc(8 * var(--u));
+}
+
+.home-continue-foot .home-band-title {
+  flex: 1;
+  min-width: 0;
+  height: calc(28 * var(--u));
+  max-width: 55%;
+}
+
+.home-continue-left {
+  margin-left: auto;
+  font-size: var(--fs-small);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.home-continue-bar {
+  position: absolute;
+  z-index: 2;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: calc(4 * var(--u));
+  background: rgb(244 241 234 / 25%);
+}
+
+.home-continue-bar i {
+  position: absolute;
+  inset: 0;
+  background: var(--accent);
+  transform: scaleX(var(--p, 0));
+  transform-origin: left center;
+}
+
+.home-rows-area {
+  position: relative;
+  display: grid;
+  gap: calc(16 * var(--u));
+  padding: calc(4 * var(--u)) 0 max(var(--home-bottom-safe), calc(32 * var(--u)));
+}
+
+.home-rows-area > div {
+  min-width: 0;
+}
+
+.home-rows-no-band {
+  padding-top: var(--top-tabs-reserved);
+}
+
+.home-landscape-card {
+  width: var(--home-card-width);
+}
+
+.home-continue .kit-card-ep-code {
+  white-space: nowrap;
+}
+
+.home-continue .poster-row-head h2 {
+  font-size: calc(24 * var(--u));
+  line-height: calc(29 * var(--u));
+}
+
+.home-banner {
+  position: absolute;
+  z-index: 2;
+  right: var(--safe-h);
+  top: calc(-14 * var(--u));
+  margin: 0;
+  color: var(--muted-aa);
+  font-size: max(12px, calc(12 * var(--u)));
+  text-align: right;
+}
+
+.home-empty {
+  padding: calc(32 * var(--u)) var(--safe-h);
+  color: var(--muted-aa);
+}
+
+.home-empty-actions {
+  display: flex;
+  gap: calc(12 * var(--u));
+  flex-wrap: wrap;
+}
+
+@media (max-width: 959px) {
+  .home-screen {
+    --home-card-width: 200px;
+    --home-continue-height: 205px;
+  }
+
+  .home-screen .kit-toast-action {
+    min-height: 44px;
+  }
+}
+
+@media (max-width: 640px) {
+  .home-screen {
+    --home-card-width: min(66vw, 252px);
+    --home-continue-height: calc(96px + var(--home-card-width) * 0.5625);
+    --home-bottom-safe: calc(61px + env(safe-area-inset-bottom, 0px));
+  }
+
+  /* Phones: the header scrolls with the page; the art spans the width; the band row scrolls sideways. */
+  .home-screen {
+    --hero-pick-w: 40vw;
+    --hero-card-bottom: 72dvh;
+    --band-gap: 10px;
+  }
+
+  .home-hero {
+    position: absolute;
+    inset: 0 0 auto;
+  }
+
+  .home-hero-art {
+    width: 100%;
+    height: 58dvh;
+  }
+
+  .home-hero-text {
+    right: var(--safe-h);
+    width: auto;
+  }
+
+  .home-screen[data-in-rows='true'] .home-hero-text,
+  .home-screen[data-in-rows='true'] .home-band,
+  .home-screen[data-in-rows='true'] [data-home-row='true'][data-above='true'] {
+    transform: none;
+    opacity: 1;
+  }
+
+  .home-band {
+    padding-inline: 0;
+  }
+
+  .home-band-label {
+    padding-inline: var(--safe-h);
+  }
+
+  .home-band-cards {
+    overflow-x: auto;
+    padding: 4px var(--safe-h);
+    scrollbar-width: none;
+  }
+
+  .home-continue .poster-row-head h2 {
+    font-size: 22px;
+    line-height: 27px;
+  }
+
+  .home-continue .horizontal-row {
+    gap: 12px;
+  }
+
+  .home-banner {
+    max-width: calc(100% - 2 * var(--safe-h));
+    top: auto;
+    bottom: calc(100% + 2px);
+  }
+}
+
+html[data-reduce-motion='true'] .home-band-bar i {
+  animation: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html:not([data-reduce-motion='false']) .home-band-bar i {
+    animation: none;
+  }
+}

@@ -1,0 +1,17 @@
+.gradle/
+build/
+local.properties
+*.iml
+.idea/
+captures/
+*.keystore
+*.jks
+keystore.properties
+.DS_Store
+.kotlin/
+release/out/
+node_modules/
+dist/
+.env
+.env.*
+!.env.example

@@ -1,0 +1,4 @@
+test
+*.md
+*.sh
+*.env

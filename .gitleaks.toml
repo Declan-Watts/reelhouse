@@ -1,0 +1,11 @@
+# gitleaks settings for scripts/export-oss.sh: the default rules plus known test fixtures.
+[extend]
+useDefault = true
+
+[allowlist]
+description = "Test fixtures: public Plex Discover rating keys and a fake token used to test redaction"
+regexTarget = "line"
+regexes = [
+  '''ratingKey"?\s*[:=]\s*["']?[0-9a-f]{24}["']?''',
+  '''abcdef0123456789abcdef01''',
+]

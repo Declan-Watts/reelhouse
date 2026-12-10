@@ -1,0 +1,17 @@
+[
+  {
+    "id": 301, "movieId": 16, "date": "2026-12-08T11:00:00Z", "eventType": "downloadFolderImported", "downloadId": "SABnzbd_nzo_fff",
+    "sourceTitle": "Past.Lives.2023.1080p.mkv",
+    "data": { "droppedPath": "/downloads/complete/Past.Lives.2023/Past.Lives.mkv", "importedPath": "/movies/Past Lives (2023)/Past Lives.mkv", "downloadClient": "SABnzbd" },
+    "movie": { "id": 16, "title": "Past Lives", "year": 2023, "tmdbId": 666277, "imdbId": "tt13238346" }
+  },
+  {
+    "id": 302, "movieId": 16, "date": "2026-12-08T09:00:00Z", "eventType": "grabbed", "downloadId": "SABnzbd_nzo_fff",
+    "data": { "indexer": "NZBgeek (Prowlarr)" },
+    "movie": { "id": 16, "title": "Past Lives", "year": 2023, "tmdbId": 666277, "imdbId": "tt13238346" }
+  },
+  {
+    "id": 303, "movieId": 17, "date": "2026-12-05T10:00:00Z", "eventType": "downloadFolderImported",
+    "movie": { "id": 17, "title": "Old Movie", "year": 1999, "tmdbId": 1111 }
+  }
+]

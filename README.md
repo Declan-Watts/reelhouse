@@ -117,8 +117,8 @@ Pick one way.
 
 **With the Downloader app (no computer connection needed)**
 
-1. Put the APK somewhere your TV can download it: a GitHub release on your fork, any web server,
-   or a file share that gives you a direct link.
+1. Put the APK somewhere your TV can download it: your Reelhouse web app (`DOWNLOAD_DIR`, see
+   below), any web server, or a file share that gives you a direct link.
 2. On the TV, install **Downloader** (by AFTVnews) from the Play Store.
 3. Turn on developer mode: Settings, System, About, then press OK on **Android TV OS build** seven
    times until it says you are a developer.
@@ -207,19 +207,21 @@ Without a relay, the Downloads tab and row stay hidden.
 Reelhouse can update itself from a small JSON file you host, so you do not have to sideload every
 new build.
 
-1. Host your APK and a `version.json` next to it over HTTPS (GitHub Pages works well):
+1. Host your APK and a `version.json` next to it over HTTPS. The web app can do this for you: set
+   `DOWNLOAD_DIR` and put both files in that folder (they appear at `https://your-web-app/download/`).
+   Any static host works too:
 
 ```json
 {
   "versionCode": 2,
   "versionName": "1.0.1",
-  "url": "https://you.github.io/reelhouse/tv.apk",
+  "url": "https://your-web-app/download/tv.apk",
   "sha256": "<sha256 of the APK, 64 hex characters>",
   "notes": "What changed"
 }
 ```
 
-2. Set `reelhouse.updateFeedUrl=https://you.github.io/reelhouse/version.json` in
+2. Set `reelhouse.updateFeedUrl=https://your-web-app/download/version.json` in
    `local.properties` and build.
 3. For each release: raise `versionCode` and `versionName` in `app/build.gradle.kts`, build, upload
    the APK and update `version.json`. On the TV: Settings, Check for updates.
@@ -247,6 +249,7 @@ Every setting is optional and empty by default; empty means the feature is off.
 | `TMDB_READ_TOKEN` / `TMDB_TOKEN_FILE` | server | TMDB token for genre pages. Never sent to the browser. |
 | `RELAY_URL` | server | Downloads relay address. |
 | `VITE_DOWNLOADS` | build | `1` shows the Downloads tab and Home row (needs `RELAY_URL`). |
+| `DOWNLOAD_DIR` | server | A folder served at `/download/`: your `tv.apk`, `version.json` and an install page, so the web app can host your TV builds and update feed. |
 | `HOST`, `PORT`, `DIST_DIR` | server | Where to listen and what to serve. |
 
 Publishing your own builds for other people? Change `applicationId` in `app/build.gradle.kts` to

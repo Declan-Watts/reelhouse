@@ -2,6 +2,7 @@ import path from 'node:path';
 import { existsSync, readFileSync, statSync } from 'node:fs';
 import { createTmdbProxy, TMDB_PROXY_PREFIX } from './src/server/tmdbProxy';
 import { RELAY_BODY_LIMIT, relayProxyMethod } from './src/server/relayProxy';
+import { DOWNLOADS_PREFIX, downloadName } from './src/server/downloads';
 
 const distDir = path.resolve(process.env.DIST_DIR ?? path.join(import.meta.dir, 'dist'));
 const host = process.env.HOST ?? '127.0.0.1';
@@ -9,6 +10,8 @@ const port = Number(process.env.PORT ?? '18780');
 // Optional downloads relay (see relay/). Unset or empty turns the /relay proxy off.
 const relayUrl = (process.env.RELAY_URL ?? '').trim().replace(/\/+$/, '');
 const RELAY_PATH = /^\/relay(\/v1\/[a-z0-9/_-]+)$/i;
+// Optional folder served at /download/ (your TV APK, version.json and an install page). Unset turns it off.
+const downloadDir = (process.env.DOWNLOAD_DIR ?? '').trim();
 
 /** TMDB read token: env TMDB_READ_TOKEN, else TMDB_READ_TOKEN= in TMDB_TOKEN_FILE (no default). Never logged. */
 function readTmdbToken(): string {
@@ -125,6 +128,13 @@ const server = Bun.serve({
     }
     if (request.method !== 'GET' && request.method !== 'HEAD') {
       return new Response('Method Not Allowed', { status: 405 });
+    }
+    if (relayRoute === DOWNLOADS_PREFIX || relayRoute.startsWith(`${DOWNLOADS_PREFIX}/`)) {
+      if (relayRoute === DOWNLOADS_PREFIX) return Response.redirect(new URL(`${DOWNLOADS_PREFIX}/`, request.url), 301);
+      const hit = downloadDir ? downloadName(relayRoute) : null;
+      const file = hit ? path.join(path.resolve(downloadDir), hit.name) : '';
+      if (!hit || !existsSync(file) || !statSync(file).isFile()) return new Response('Not Found', { status: 404 });
+      return new Response(Bun.file(file), { headers: { 'Content-Type': hit.type, 'Cache-Control': 'no-cache' } });
     }
     const url = new URL(request.url);
     const asset = resolveAsset(url.pathname);

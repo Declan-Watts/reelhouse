@@ -55,8 +55,8 @@ android {
         applicationId = "dev.wattz.reelhouse"
         minSdk = 28
         targetSdk = 36
-        versionCode = 21
-        versionName = "1.0.20"
+        versionCode = 22
+        versionName = "1.0.21"
         // Optional read-only downloads relay (see relay/). Empty hides Downloads and turns crash upload off.
         buildConfigField("String", "RELAY_URL", urlSetting("reelhouse.relayUrl"))
         // In-app update feed (your own version.json). Empty turns updates off.
